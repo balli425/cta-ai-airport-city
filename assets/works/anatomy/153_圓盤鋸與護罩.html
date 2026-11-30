@@ -1210,7 +1210,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 2) {
       if (st.pin > 0 && st.kb <= 0) s += note([-2.6, 0, TZ + 1.4], "鋸路合攏，夾住鋸片後緣", st.pin * st.a, [-70, -44], "red") + `<ellipse class="impact" cx="${f1(at([-2.3, 0, TZ + 0.6])[0])}" cy="${f1(at([-2.3, 0, TZ + 0.6])[1])}" rx="9" ry="7" style="opacity:${(st.pin * st.a).toFixed(2)}"/>`;
       if (st.kb > 0) s += flow([[0, 1.2, TZ + 1], [st.bd.xl + 8.4, 1.2, TZ + 1]], u, { o: st.a, speed: 80 });
-      if (st.hit > 0 && w) s += G(mark(w.head, false, st.hit, [44, -10], 17) + note([st.bd.xl + 4, 1.2, TZ], "材料反撥，打到正後方的人", st.hit, [-150, 54], "red"), st.a);
+      if (st.hit > 0 && w) s += G(mark(w.head, false, st.hit, [44, -10], 17) + note([0, 6.5, 0], "材料反撥，打到正後方的人", st.hit, [-60, 46], "red"), st.a);
       else if (st.pin <= 0) s += note([-2.6, 0, 11], "鋸片後方沒有撐縫片", win(u, 11.9, 13.9, 0.3), [-50, -44], "red");
     }
     if (st.step === 3) { s += note([4, -4.5, TZ], "先停機、拔掉插頭", win(u, 17.9, 20.4, 0.3), [10, -18], "red") + mark([-3.1, 0, 11.2], true, win(u, 20.4, 23.5, 0.3), [-34, -22], 13) + note([-4.5, 0, TZ + 0.3], "反撥防止爪", win(u, 20.6, 23.5, 0.3), [-90, 14]) + note([-3.1, 0, 11.2], "撐縫片：撐開鋸路", win(u, 20.4, 23.5, 0.3), [-10, -40]); }
@@ -1223,7 +1223,7 @@ function makeScene(P, makeWorker) {
     }
     if (st.step === 6) {
       const c = [ramp(u, 38.6, 0.4), ramp(u, 40, 0.4), ramp(u, 41.4, 0.4), ramp(u, 42.8, 0.4)].map((v) => v * st.fade);
-      s += mark([6.5, 2.4, 6.6], true, c[0], [28, 10], 10) + note([6.5, 2.4, 6.6], "停機斷電才調整、清木屑", c[0], [-40, 36]);
+      s += mark([6.5, 2.4, 6.6], true, c[0], [28, 10], 10) + note([6.5, 2.4, 6.6], "停機斷電才調整、清木屑", c[0], [42, 14]);
       s += mark([0, 0, 11.6], true, c[1], [30, -26], 10) + note([0, 0, 11.6], "護罩・撐縫片不拆", c[1], [44, -22]);
       s += mark([-6, -4.5, TZ], true, c[2], [-24, 0], 10) + note([-6, -4.5, TZ], "鋸片無裂痕、缺齒", c[2], [-150, 4]);
       s += mark([-6, 4.5, 2], true, c[3], [-50, 24], 10) + note([-6, 4.5, 2], "護目鏡・不戴棉紗手套・漏電斷路器", c[3], [-36, 28]);

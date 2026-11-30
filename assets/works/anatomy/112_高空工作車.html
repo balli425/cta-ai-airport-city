@@ -1215,7 +1215,7 @@ function makeScene(P, makeWorker) {
     if (W && W.mode === "climb") {
       if (W.c > 0.5 && W.f <= 0) s += note(mc.K([8.4, 0, 14]), "攀上護欄・未掛安全帶", win(u, 12.2, 13.9, 0.3), [30, -6], "red");
       if (W.f > 0) { const k0 = mc.K([8.4, 0, 6]); s += flow([[k0[0], k0[1] + 2, k0[2] + 10], [k0[0], k0[1] + 6, k0[2] - 8], [k0[0], k0[1] + 8.5, 20], [k0[0], k0[1] + 9, 5]], u, { frac: Math.min(1, W.f * 1.05), o: W.a }); }
-      if (W.hit > 0) s += G(impact([W.pos[0] + 9, W.pos[1], 0], 11, W.hit) + mark([W.pos[0] + 9, W.pos[1], 0], false, W.hit, [56, -36], 17), W.a);
+      if (W.hit > 0 && W.pos) s += G(impact([W.pos[0] + 9, W.pos[1], 0], 11, W.hit) + mark([W.pos[0] + 9, W.pos[1], 0], false, W.hit, [56, -36], 17), W.a);
     }
     if (W && W.mode === "pinch") {
       const k0 = mc.K([5.4, 0, -4.5]);
@@ -1232,7 +1232,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 7) {
       const c = [0, ramp(u, 43.2, 0.4), ramp(u, 44.4, 0.4)].map((v) => v * st.fade);
       s += mark([SUP[0], SUP[1], 10], true, c[1], [-40, 0], 11) + note([SUP[0], SUP[1], 10], "指揮人員監視", c[1], [-136, 4]);
-      s += mark(mc.K([9, 0, 4]), true, c[2], [44, 20], 11) + note(mc.K([9, 0, 4]), "受訓人員操作・不超載", c[2], [30, 46]);
+      s += mark(mc.K([9, 0, 4]), true, c[2], [46, -18], 11) + note(mc.K([9, 0, 4]), "受訓人員操作・不超載", c[2], [62, -14]);
     }
     return s;
   }

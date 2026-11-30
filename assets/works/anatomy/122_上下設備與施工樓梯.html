@@ -1155,10 +1155,13 @@ function makeScene(P, makeWorker) {
       b += L(ln.join(""), "faint") + tube([GX + 1, GY + 1, -9], [GX + 1, 44, -9], 1.6, "c-waler") + tube([GX + 1, GY + 1, -9], [56, GY + 1, -9], 1.6, "c-waler") + tube([GX + 1.2, 16, -9], [28, GY + 1.2, -9], 1.3, "c-waler");
       return b + obox(ID, [-46, -14, 0], [2, 0, 46], WALL) + [-36, -18].map((x) => face([[x, 0.03, 8], [x + 10, 0.03, 8], [x + 10, 0.03, 20], [x, 0.03, 20]], [205, 18, 48]) + face([[x, 0.03, 27], [x + 10, 0.03, 27], [x + 10, 0.03, 39], [x, 0.03, 39]], [205, 18, 48])).join("");
     });
-    // 開挖區護欄（樓梯口、梯口留開口）
+    // 開挖區護欄（樓梯口、梯口留開口；Step 3 短梯進出位置亦留缺口並依深度分層，避免人物穿越欄杆）
     const grail = (a, b) => tube([a[0], a[1], 0], [a[0], a[1], 10], 0.6, "c-grail") + tube([b[0], b[1], 0], [b[0], b[1], 10], 0.6, "c-grail") + tube([a[0], a[1], 9.6], [b[0], b[1], 9.6], 0.55, "c-grail") + tube([a[0], a[1], 5], [b[0], b[1], 5], 0.45, "c-grail");
     const railB = S("railB", () => grail([GX - 1, GY - 1], [42, GY - 1]) + grail([50, GY - 1], [56, GY - 1]));
     const railX = S("railX", () => grail([GX - 1, 10], [GX - 1, 27]) + grail([GX - 1, 27], [GX - 1, 44]));
+    const railXFull = S("railXFull", () => grail([GX - 1, GY - 1], [GX - 1, 15]) + grail([GX - 1, 15], [GX - 1, 30]) + grail([GX - 1, 30], [GX - 1, 44]));
+    const railXGapFar = S("railXGapFar", () => grail([GX - 1, GY - 1], [GX - 1, 15]));
+    const railXGapNear = S("railXGapNear", () => grail([GX - 1, 25], [GX - 1, 44]));
     let ov = "", pit = "", back = "", gnd = "";
     const o = { st: [0, 0] };
     const stairOn = sp < 4 ? 0 : sp === 4 ? ramp(u, 23.9, 1.4) : 1, ladOn = sp < 5 ? 0 : sp === 5 ? ramp(u, 30.3, 0.9) : 1;
@@ -1220,10 +1223,10 @@ function makeScene(P, makeWorker) {
       const c = [0.3, 0.9, 1.5, 2.1].map((d) => ramp(u, 36.8 + d, 0.4) * st.fade);
       ov += mark([-13, YO, 12], true, c[0], [10, 60], 9) + note([-13, YO, 12], "施工架：樓梯與扶手齊全", c[0], [24, 65]);
       ov += mark([21, 23, -14], true, c[1], [40, -4], 9) + note([21, 23, -14], "開挖區：樓梯穩固、踏板防滑", c[1], [54, 1]);
-      ov += mark([48, GY, 8], true, c[2], [24, -24], 9) + note([48, GY, 8], "移動梯：固定、突出", c[2], [38, -19]);
+      ov += mark([48, GY, 8], true, c[2], [-68, -46], 9) + note([48, GY, 8], "移動梯：固定、突出", c[2], [-54, -41]);
       ov += note([GX, 44, 0], "通道不堆料・照明足夠", c[3], [-170, 40]);
     }
-    s += G(scaf(o) + gnd + railB + back + pit + railX, A);
+    s += G(sp === 2 ? scaf(o) + railB + back + railXGapFar + gnd + pit + railXGapNear : scaf(o) + gnd + railB + back + pit + (sp < 2 ? railXFull : railX), A);
     return s + ov;
   }
   function textOf(st) {

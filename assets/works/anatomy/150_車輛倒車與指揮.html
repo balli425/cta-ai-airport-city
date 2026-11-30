@@ -1214,7 +1214,7 @@ function makeScene(P, makeWorker) {
     if (sgw && st.sg.walk === undefined && st.step >= 4 && st.step <= 5) {
       const a = st.step === 4 ? win(u, 26.2, 30, 0.4) : 1 - ramp(u, 38.4, 0.5);
       s += flow([tk.eye, tk.mirror, [sgw.head[0], sgw.head[1], sgw.head[2] + 0.5]], u, { o: a, blue: true, w: 2.2 });
-      if (st.step === 4) s += note(sgw.head, "後視鏡裡看得到", a, [-10, -40]) + mark(sgw.head, true, win(u, 27.4, 30, 0.4), [34, 4], 12) + mark([0, RE + 18, 0], false, win(u, 27.8, 30, 0.4), [0, 0], 11) + note([0, RE + 18, 0], "不站在車的正後方", win(u, 27.8, 30, 0.4), [-150, 30], "red");
+      if (st.step === 4) s += note(sgw.head, "後視鏡裡看得到", a, [-10, -40]) + mark(sgw.head, true, win(u, 26.6, 30, 0.4), [34, 4], 12) + mark([0, RE + 18, 0], false, win(u, 26.8, 30, 0.4), [0, 0], 11) + note([0, RE + 18, 0], "不站在車的正後方", win(u, 26.8, 30, 0.4), [-120, 28], "red");
     }
     if (st.alarm) { const ph = (u * 1.6) % 1; for (let i = 0; i < 3; i++) { const r = 6 + ((ph + i / 3) % 1) * 16; s += gring(0, R + 1, r, "snd", (1 - ((ph + i / 3) % 1)) * 0.95, 35, 145, 9); } s += note([0, R + 20, 9], "倒車警報", 1, [-70, 8], "red"); }
     if (st.rev && st.step === 5) s += flow([[18, R - 6, 0.2], [18, R + 10, 0.2]], u, { o: st.a, blue: true });
@@ -1222,7 +1222,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 6) {
       const c = [ramp(u, 39.6, 0.4), ramp(u, 41, 0.4), ramp(u, 42.4, 0.4)].map((v) => v * st.fade);
       s += mark(tk.rear, true, c[0], [-34, 30], 10) + note(tk.rear, "倒車警報器・後視鏡・倒車影像", c[0], [-200, 56]);
-      if (sgw) s += mark(sgw.head, true, c[1], [30, 0], 10) + note(sgw.head, "反光背心・哨子・統一手勢", c[1], [-30, -24]);
+      if (sgw) s += mark([SGP[0], SGP[1], 0], true, c[1], [38, 22], 10) + note([SGP[0], SGP[1], 0], "反光背心・哨子・統一手勢", c[1], [54, 26]);
       s += mark(tk.mirror, true, c[2], [26, -8], 10) + note(tk.mirror, "看不到指揮人員 → 立刻停車", c[2], [-20, -30]);
     }
     return s;

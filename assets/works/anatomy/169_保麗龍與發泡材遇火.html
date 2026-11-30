@@ -1,0 +1,1518 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>保麗龍與發泡材遇火</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(720px,100% - 32px);margin:64px auto 96px}
+</style><style>.cta-badge{position:absolute;right:16px;bottom:38px;z-index:2;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#174e75;color:#fff;pointer-events:none;font:600 11px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.12em;box-shadow:0 1px 3px rgba(0,0,0,.25)}.cta-badge img{width:22px;height:22px;display:block}@media (max-width:560px){.cta-badge{font-size:10px;bottom:64px;right:12px}.cta-badge img{width:18px;height:18px}}</style><style>
+.cta-steps{position:absolute;left:20px;top:46px;z-index:2;width:228px;padding:10px 12px 10px;border-radius:10px;
+  background:color-mix(in srgb,var(--anatomy-card) 88%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--anatomy-mid) 55%,transparent);
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--anatomy-text);pointer-events:none;--cta-blue:#174e75}
+.iso[data-theme="dark"] .cta-steps{--cta-blue:#7fb0d6}
+.cta-steps .cs-count{font:600 10.5px/1 var(--anatomy-mono,monospace);letter-spacing:.08em;color:var(--anatomy-muted)}
+.cta-steps .cs-name{margin:6px 0 4px;font-size:16px;line-height:1.3;font-weight:700;color:var(--cta-blue)}
+.cta-steps .cs-desc{font-size:12px;line-height:1.55;color:var(--anatomy-text);min-height:3.1em}
+.cta-steps ol{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid color-mix(in srgb,var(--anatomy-mid) 45%,transparent);display:grid;gap:3px}
+.cta-steps li{display:flex;gap:6px;align-items:baseline;font-size:11px;line-height:1.35;color:var(--anatomy-muted)}
+.cta-steps li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;transform:translateY(1px)}
+.cta-steps li[data-s="done"]{color:var(--anatomy-text);opacity:.75}
+.cta-steps li[data-s="done"]::before{background:currentColor}
+.cta-steps li[data-s="now"]{color:var(--cta-blue);font-weight:700}
+.cta-steps li[data-s="now"]::before{background:var(--cta-blue);border-color:var(--cta-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--cta-blue) 25%,transparent)}
+@media (max-width:560px){.cta-steps{left:10px;right:10px;top:40px;width:auto;padding:7px 10px}.cta-steps ol{display:none}.cta-steps .cs-name{font-size:14px;margin:4px 0 2px}.cta-steps .cs-desc{font-size:11px;min-height:0}}
+</style><script>(()=>{const S=[{"name":"危害：發泡材遇火即燃","desc":"保麗龍、PU 發泡一點火星就著，延燒極快、熔滴、濃煙有毒。"},{"name":"✕ 保麗龍旁直接動火","desc":"沒移開保麗龍就用砂輪機切割，火花落上板材，角落馬上起火。"},{"name":"✕ 延燒速度：數十秒全堆","desc":"同樣起火，保麗龍數十秒延燒整堆（示意），木料仍只燒角落。"},{"name":"✕ 熔滴流淌・濃煙下降","desc":"熔融物滴落成流淌火、爬上 PU 牆面；黑煙層下降，難以逃生。"},{"name":"✓ 動火前搬離發泡材","desc":"用油壓板車把保麗龍搬出動火範圍（示意），集中存放。"},{"name":"✓ 覆蓋防火毯・擋火屏","desc":"搬不走的 PU 牆面與木料覆蓋防火毯，火花方向架擋火屏。"},{"name":"✓ 監火人＋滅火器","desc":"監火人帶滅火器在場才動火；火花擋在屏內，完工後留守巡檢。"},{"name":"檢查重點","desc":"動火許可、發泡材遠離、覆蓋與擋火、滅火器與監火人到位。"}];let cur=-1;window.ctaStep=function(i){i=Math.max(0,Math.min(S.length-1,i|0));if(i===cur)return;cur=i;const p=document.querySelector(".cta-steps");if(!p)return;p.querySelector("[data-cs-i]").textContent=i+1;p.querySelector("[data-cs-name]").textContent=S[i].name;p.querySelector("[data-cs-desc]").textContent=S[i].desc||"";p.querySelectorAll("li").forEach((li,k)=>li.dataset.s=k===i?"now":(true&&k<i)?"done":"todo");};})();</script></head><body class="iso" data-theme="light"><main class="iso-page"><style>
+.iso .m-ground>.iso-fill{fill:hsl(36 13% 77%)}.iso .m-ground>.iso-shade[data-shade="0"]{fill:hsl(36 13% 63%)}.iso .m-ground>.iso-shade[data-shade="1"]{fill:hsl(36 13% 70%)}.iso .m-ground>.iso-shade[data-shade="2"]{fill:hsl(36 13% 77%)}.iso .m-ground>.iso-shade[data-shade="3"]{fill:hsl(36 13% 84%)}.iso .m-ground>.iso-top{fill:hsl(36 13% 91%)}
+.iso .c-st .tb-o{stroke:hsl(212 14% 30%)}.iso .c-st .tb-b{stroke:hsl(212 14% 50%)}.iso .c-st .tb-h{stroke:hsl(212 14% 74%)}.iso .c-dark .tb-o{stroke:hsl(212 12% 16%)}.iso .c-dark .tb-b{stroke:hsl(212 12% 30%)}.iso .c-dark .tb-h{stroke:hsl(212 12% 50%)}.iso .c-hot .tb-o{stroke:hsl(6 50% 30%)}.iso .c-hot .tb-b{stroke:hsl(6 50% 47%)}.iso .c-hot .tb-h{stroke:hsl(6 50% 72%)}
+
+.iso .wk path,.iso .wk circle{vector-effect:none}
+.iso .wk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.iso .wk .wk-pants{stroke:hsl(214 24% 42%)}.iso .wk .wk-pants-o{stroke:hsl(214 28% 24%)}
+.iso .wk .wk-boot{stroke:hsl(28 20% 30%)}.iso .wk .wk-boot-o{stroke:hsl(28 24% 18%)}
+.iso .wk .wk-sleeve{stroke:hsl(206 22% 62%)}.iso .wk .wk-sleeve-o{stroke:hsl(206 26% 34%)}
+.iso .wk .wk-vest{stroke:hsl(24 62% 56%)}.iso .wk .wk-vest-o{stroke:hsl(20 48% 32%)}
+.iso .wk.wk-lime .wk-vest{stroke:hsl(72 46% 54%)}.iso .wk.wk-lime .wk-vest-o{stroke:hsl(76 40% 28%)}
+.iso .wk .wk-band{stroke:hsl(52 58% 86%);stroke-linecap:butt}
+.iso .wk .wk-harness{stroke:hsl(210 40% 26%)}
+.iso .wk .wk-dring{fill:hsl(212 10% 78%);stroke:hsl(212 20% 24%);stroke-width:.7}
+.iso .wk .wk-hand{fill:hsl(26 40% 74%);stroke:hsl(26 30% 36%);stroke-width:.5}
+.iso .wk .wk-head{fill:hsl(26 40% 74%);stroke:hsl(26 30% 34%);stroke-width:.6}
+.iso .wk path.wk-helmet{fill:hsl(46 70% 60%);stroke:hsl(40 52% 30%);stroke-width:.7}
+.iso .wk .wk-brim{stroke:hsl(40 52% 34%)}
+.iso .wk-hot .wk-pants-o,.iso .wk-hot .wk-sleeve-o,.iso .wk-hot .wk-vest-o,.iso .wk-hot .wk-boot-o{stroke:hsl(6 60% 40%)}
+.iso .wk-hot .wk-head,.iso .wk-hot path.wk-helmet{stroke:hsl(6 60% 40%);stroke-width:1}
+.iso .wk-ghost{opacity:.5}
+.iso .wk-ghost .wk-pants,.iso .wk-ghost .wk-sleeve,.iso .wk-ghost .wk-vest,.iso .wk-ghost .wk-boot,.iso .wk-ghost .wk-band{stroke:hsl(212 12% 90%)}
+.iso .wk-ghost .wk-pants-o,.iso .wk-ghost .wk-sleeve-o,.iso .wk-ghost .wk-vest-o,.iso .wk-ghost .wk-boot-o{stroke:hsl(212 12% 52%)}
+.iso .wk-ghost .wk-head,.iso .wk-ghost path.wk-helmet,.iso .wk-ghost .wk-hand{fill:hsl(212 12% 92%);stroke:hsl(212 12% 52%)}
+
+
+.iso-stage{position:relative}
+.iso .cl-lead g{display:none}
+.iso .cl-lead g.on,.iso .cl-lead g.seen{display:inline}
+.iso .cl-lead path{fill:none;stroke:#174e75;stroke-width:1.2}
+.iso .cl-lead circle{fill:#174e75;stroke:#fff;stroke-width:.8}
+.iso .cl-lead g.seen path{display:none}
+.iso .cl-lead g.seen circle{fill:hsl(205 22% 58%);r:1.8}
+.cl-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+.cl-tag{position:absolute;display:none;font:700 12px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.04em;padding:5px 9px 6px;border-radius:999px;background:#174e75;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);white-space:nowrap}
+.cl-tag.on{display:block}
+.cl-tag[data-side="R"]{transform:translate(0,-50%)}.cl-tag[data-side="L"]{transform:translate(-100%,-50%)}
+.cl-tag[data-side="B"]{transform:translate(-50%,-100%)}.cl-tag[data-side="T"]{transform:translate(-50%,0)}
+@media (max-width:560px){.cl-tag{font-size:10.5px;padding:3px 7px 4px}}
+
+.cl-tag{font-size:13px}
+.iso .cl-lead g.seen{display:none}
+.iso .tb path{fill:none;stroke-linecap:round;vector-effect:none}
+.iso .fl path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
+.iso .fl .fl-h{stroke:#fff;stroke-opacity:.9;stroke-dasharray:9 7}
+.iso .fl .fl-l{stroke:hsl(6 60% 46%);stroke-dasharray:9 7}
+.iso .fl path.fl-a{fill:hsl(6 60% 46%);stroke:#fff;stroke-width:1}
+.iso .fl-blue .fl-l{stroke:#174e75}.iso .fl-blue path.fl-a{fill:#174e75}
+.iso .mk circle{fill:#fff;stroke-width:2.6}
+.iso .mk .mk-p{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.iso .mk-x circle,.iso .mk-x .mk-p{stroke:hsl(6 60% 46%)}
+.iso .mk-ok circle,.iso .mk-ok .mk-p{stroke:#174e75}
+.iso .nt{font:700 12px "Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:calc(12px / var(--z,1));fill:#174e75;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.iso .nt.red{fill:hsl(6 58% 40%)}
+.iso .dim{fill:none;stroke:hsl(6 58% 44%);stroke-width:1.4;stroke-dasharray:3 2}
+
+.iso .fgrid{fill:none;stroke:hsl(36 12% 62%);stroke-width:.6;stroke-opacity:.5}
+.iso .foam-tx{fill:none;stroke:hsl(40 40% 58%);stroke-width:.7;stroke-linecap:round}
+.iso .char{fill:hsl(16 34% 34%);fill-opacity:.62;stroke:hsl(10 40% 30%);stroke-width:.6;stroke-linejoin:round}
+.iso .pool{fill:hsl(14 46% 34%);fill-opacity:.72;stroke:hsl(6 56% 42%);stroke-width:1;stroke-linejoin:round}
+.iso .smk{fill:url(#smk169)}
+.iso .blk{fill:hsl(48 16% 72%);stroke:hsl(44 16% 38%);stroke-width:.7;stroke-linejoin:round}
+.iso .blk-g{fill:none;stroke:hsl(44 14% 52%);stroke-width:.6;stroke-dasharray:2 1.6}
+.iso .shield{fill:hsl(34 46% 60%);fill-opacity:.42;stroke:hsl(34 38% 36%);stroke-width:.75;stroke-linejoin:round}
+.iso .ext-lbl{fill:hsl(44 50% 92%);stroke:hsl(6 40% 32%);stroke-width:.45}
+.iso .hose{fill:none;stroke:hsl(212 12% 26%);stroke-linecap:round;stroke-linejoin:round}
+.iso .tool{fill:none;stroke:hsl(200 40% 46%);stroke-linecap:round}.iso .tool-o{fill:none;stroke:hsl(200 30% 22%);stroke-linecap:round}
+.iso .gdisc{fill:hsl(212 10% 70%);stroke:hsl(212 14% 30%);stroke-width:.7}.iso .gdisc.on{fill:hsl(6 50% 56%);stroke:hsl(6 56% 34%)}
+.iso .arc-c{fill:#fff;stroke:hsl(34 90% 56%);stroke-width:1.2}
+.iso .spark-tr{fill:none;stroke:hsl(22 86% 52%);stroke-width:1.6;stroke-linecap:round}
+.iso .spark-pt{fill:hsl(44 96% 74%);stroke:hsl(6 64% 46%);stroke-width:.5}
+.iso .flame-o{fill:url(#flo169);stroke:hsl(6 58% 36%);stroke-width:.55;stroke-linejoin:round}
+.iso .flame-m{fill:url(#flm169);stroke:none}
+.iso .flame-i{fill:hsl(48 92% 84%);fill-opacity:.95;stroke:none}
+.iso .zone{fill:hsl(6 60% 50%);fill-opacity:.08;stroke:hsl(6 58% 46%);stroke-width:1.4;stroke-dasharray:6 4}
+.iso .zone.ok{fill:hsl(205 60% 40%);fill-opacity:.06;stroke:#174e75}
+.iso .nt.big{font-size:calc(14px / var(--z,1))}
+
+.iso-stage svg{overflow:hidden}
+.cta-steps{background:var(--anatomy-card)!important}
+@media (max-width:560px){.iso-stage{padding-top:78px}.iso-plate-corner[data-corner="readout"]{white-space:normal;max-width:100%;left:0;text-align:right;line-height:1.35}.iso-plate-corner[data-corner="hint"]{display:none}.iso .nt{font-size:calc(17px / var(--z,1))}.iso .nt.big{font-size:calc(19px / var(--z,1))}}
+</style><figure class="iso-figure"><div class="iso-plate"><div class="cta-badge"><img alt="" src="data:image/png;base64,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"><span>築匠建築師事務所</span></div><div class="cta-steps" aria-live="polite"><div class="cs-count">步驟 <span data-cs-i>1</span> / 8</div><div class="cs-name" data-cs-name>危害：發泡材遇火即燃</div><div class="cs-desc" data-cs-desc>保麗龍、PU 發泡一點火星就著，延燒極快、熔滴、濃煙有毒。</div><ol><li data-s="now">危害：發泡材遇火即燃</li><li data-s="todo">✕ 保麗龍旁直接動火</li><li data-s="todo">✕ 延燒速度：數十秒全堆</li><li data-s="todo">✕ 熔滴流淌・濃煙下降</li><li data-s="todo">✓ 動火前搬離發泡材</li><li data-s="todo">✓ 覆蓋防火毯・擋火屏</li><li data-s="todo">✓ 監火人＋滅火器</li><li data-s="todo">檢查重點</li></ol></div><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 169</span><span class="iso-plate-corner" data-corner="title">保麗龍與發泡材遇火</span><span class="iso-plate-corner" data-corner="hint">拖動時間 · 方向鍵快轉 · 空白鍵暫停</span><span class="iso-plate-corner" data-corner="readout" data-readout>✓ 火花擋在屏內；完工後留守巡檢悶燒</span></div><div class="iso-stage" tabindex="0" role="slider" aria-label="保麗龍與發泡材遇火時間軸：左右方向鍵快轉倒轉" aria-valuemin="0" aria-valuemax="56" aria-valuenow="0"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 680 760" role="img" aria-label="保麗龍與發泡材遇火：保麗龍板與 PU 噴塗發泡遇到火星即燃，延燒速度遠快於木料，熔融滴落成流淌火並產生大量濃黑煙與有毒氣體；在旁邊直接用砂輪機切割，火花一落就起火，數十秒內整堆延燒並爬上 PU 牆面。正確做法：動火前把保麗龍搬出動火範圍集中存放，搬不走的 PU 牆面與木料覆蓋防火毯，架設擋火屏，監火人帶滅火器在場，完工後留守巡檢。"><defs>
+<radialGradient id="smk169" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="hsl(212 8% 34%)" stop-opacity=".85"/><stop offset=".7" stop-color="hsl(212 8% 46%)" stop-opacity=".45"/><stop offset="1" stop-color="hsl(212 8% 56%)" stop-opacity="0"/></radialGradient>
+<linearGradient id="flo169" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="hsl(8 66% 46%)" stop-opacity=".95"/><stop offset=".65" stop-color="hsl(14 70% 52%)" stop-opacity=".85"/><stop offset="1" stop-color="hsl(20 74% 58%)" stop-opacity=".25"/></linearGradient>
+<linearGradient id="flm169" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="hsl(34 88% 60%)" stop-opacity=".95"/><stop offset="1" stop-color="hsl(42 92% 66%)" stop-opacity=".35"/></linearGradient>
+</defs><g data-part="sc"><path class="iso-halo" d="M33.4 537.8L33.7 536.3L34.6 534.8L36 533.5L38 532.3L305.6 398.5L307.9 397.6L310.6 396.9L313.5 396.4L316.5 396.3L319.5 396.4L322.4 396.9L325.1 397.6L327.4 398.5L655.1 562.4L657 563.5L658.4 564.9L659.3 566.3L659.6 567.8L659.6 601.3L659.3 602.8L658.4 604.2L657 605.6L655.1 606.7L387.5 740.5L385.1 741.5L382.5 742.2L379.6 742.7L376.6 742.8L373.5 742.7L370.6 742.2L368 741.5L365.6 740.5L38 576.7L36 575.5L34.6 574.2L33.7 572.7L33.4 571.2Z"/><g class="iso-solid m-ground"><path class="iso-fill" d="M30.2 551.2L30.8 549.7L32.5 548.4L311 409.2L313.5 408.3L316.5 408.1L319.4 408.3L321.9 409.2L660.5 578.5L662.2 579.7L662.8 581.2L662.8 601.3L662.2 602.8L660.5 604L382 743.3L379.5 744.1L376.6 744.4L373.6 744.1L371.1 743.3L32.5 574L30.8 572.7L30.2 571.2Z"/><path class="iso-shade" data-shade="0" d="M662.8 601.3L662.2 602.8L662.2 582.7L662.8 581.2ZM662.2 602.8L660.5 604L660.5 583.9L662.2 582.7ZM660.5 604L382 743.3L382 723.2L660.5 583.9ZM382 743.3L379.5 744.1L379.5 724L382 723.2Z"/><path class="iso-shade" data-shade="1" d="M379.5 744.1L376.6 744.4L376.6 724.3L379.5 724Z"/><path class="iso-shade" data-shade="2" d="M376.6 744.4L373.6 744.1L373.6 724L376.6 724.3Z"/><path class="iso-shade" data-shade="3" d="M373.6 744.1L371.1 743.3L371.1 723.2L373.6 724ZM371.1 743.3L32.5 574L32.5 553.9L371.1 723.2ZM32.5 574L30.8 572.7L30.8 552.7L32.5 553.9ZM30.8 572.7L30.2 571.2L30.2 551.2L30.8 552.7Z"/><path class="iso-top" d="M660.5 578.5L662.2 579.7L662.8 581.2L662.2 582.7L660.5 583.9L382 723.2L379.5 724L376.6 724.3L373.6 724L371.1 723.2L32.5 553.9L30.8 552.7L30.2 551.2L30.8 549.7L32.5 548.4L311 409.2L313.5 408.3L316.5 408.1L319.4 408.3L321.9 409.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M662.8 581.2L662.2 582.7L660.5 583.9L382 723.2L379.5 724L376.6 724.3L373.6 724L371.1 723.2L32.5 553.9L30.8 552.7L30.2 551.2"/><path class="iso-line iso-bevel" data-tone="faint" d="M662.8 581.2L658.6 582L657.6 582.7L379.6 721.7L378 722.3L376.6 722.4L375.1 722.3L373.5 721.7L35.5 552.7L34.4 551.9L30.2 551.2"/><path class="iso-line iso-edge" data-tone="mid" d="M30.2 551.2L30.8 549.7L32.5 548.4L311 409.2L313.5 408.3L316.5 408.1L319.4 408.3L321.9 409.2L660.5 578.5L662.2 579.7L662.8 581.2M662.8 601.3L662.2 602.8L660.5 604L382 743.3L379.5 744.1L376.6 744.4L373.6 744.1L371.1 743.3L32.5 574L30.8 572.7L30.2 571.2M662.8 581.2L662.8 601.3M30.2 551.2L30.2 571.2"/></g><path class="fgrid" d="M343.8 436.4L70.7 572.9M387.5 458.2L114.4 594.7M431.2 480L158.1 616.6M474.9 501.9L201.8 638.4M518.5 523.7L245.5 660.3M562.2 545.6L289.2 682.1M605.9 567.4L332.9 704M256.4 436.4L605.9 611.1M212.7 458.2L562.2 633M169 480L518.5 654.8M125.3 501.9L474.9 676.6M81.7 523.7L431.2 698.5M38 545.6L387.5 720.3"/><path d="M316.5 205.8L666 380.6L649.6 388.7L300.1 214Z" style="fill:hsl(36 8% 92%);fill-opacity:1;stroke:hsl(36 8% 50%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M666 581.2L649.6 589.4L649.6 388.7L666 380.6Z" style="fill:hsl(36 8% 84%);fill-opacity:1;stroke:hsl(36 8% 50%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M649.6 589.4L300.1 414.6L300.1 214L649.6 388.7Z" style="fill:hsl(36 8% 75%);fill-opacity:1;stroke:hsl(36 8% 50%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M316.5 185.7L666 360.5L584.1 401.4L234.6 226.7Z" style="fill:hsl(36 8% 92%);fill-opacity:0.55;stroke:hsl(36 8% 50%);stroke-opacity:0.7;stroke-width:.6;stroke-linejoin:round"/><path d="M666 380.6L584.1 421.5L584.1 401.4L666 360.5Z" style="fill:hsl(36 8% 84%);fill-opacity:0.55;stroke:hsl(36 8% 50%);stroke-opacity:0.7;stroke-width:.6;stroke-linejoin:round"/><path d="M584.1 421.5L234.6 246.8L234.6 226.7L584.1 401.4Z" style="fill:hsl(36 8% 75%);fill-opacity:0.55;stroke:hsl(36 8% 50%);stroke-opacity:0.7;stroke-width:.6;stroke-linejoin:round"/><g><path d="M311 230.2L518.5 333.9L510.9 337.7L303.4 234Z" style="fill:hsl(44 46% 88%);fill-opacity:1;stroke:hsl(44 46% 48%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M518.5 523.9L510.9 527.7L510.9 337.7L518.5 333.9Z" style="fill:hsl(44 46% 80%);fill-opacity:1;stroke:hsl(44 46% 48%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M510.9 527.7L303.4 423.9L303.4 234L510.9 337.7Z" style="fill:hsl(44 46% 71%);fill-opacity:1;stroke:hsl(44 46% 48%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path class="foam-tx" d="M310.9 417.5q2.2 -2.4 4.4 0M313.4 400.6q2.2 -2.4 4.4 0M315.8 383.8q2.2 -2.4 4.4 0M310.1 362.9q2.2 -2.4 4.4 0M312.5 346.0q2.2 -2.4 4.4 0M315.0 329.2q2.2 -2.4 4.4 0M309.3 308.3q2.2 -2.4 4.4 0M311.7 291.5q2.2 -2.4 4.4 0M314.2 274.6q2.2 -2.4 4.4 0M316.6 257.8q2.2 -2.4 4.4 0M327.8 425.9q2.2 -2.4 4.4 0M330.3 409.1q2.2 -2.4 4.4 0M332.7 392.3q2.2 -2.4 4.4 0M327.0 371.3q2.2 -2.4 4.4 0M329.5 354.5q2.2 -2.4 4.4 0M331.9 337.7q2.2 -2.4 4.4 0M326.2 316.8q2.2 -2.4 4.4 0M328.6 299.9q2.2 -2.4 4.4 0M331.1 283.1q2.2 -2.4 4.4 0M333.6 266.3q2.2 -2.4 4.4 0M344.8 434.4q2.2 -2.4 4.4 0M347.2 417.6q2.2 -2.4 4.4 0M349.7 400.7q2.2 -2.4 4.4 0M343.9 379.8q2.2 -2.4 4.4 0M346.4 363.0q2.2 -2.4 4.4 0M348.9 346.1q2.2 -2.4 4.4 0M343.1 325.2q2.2 -2.4 4.4 0M345.6 308.4q2.2 -2.4 4.4 0M348.0 291.6q2.2 -2.4 4.4 0M350.5 274.7q2.2 -2.4 4.4 0M361.7 442.9q2.2 -2.4 4.4 0M364.1 426.0q2.2 -2.4 4.4 0M366.6 409.2q2.2 -2.4 4.4 0M360.9 388.3q2.2 -2.4 4.4 0M363.3 371.4q2.2 -2.4 4.4 0M365.8 354.6q2.2 -2.4 4.4 0M360.0 333.7q2.2 -2.4 4.4 0M362.5 316.9q2.2 -2.4 4.4 0M365.0 300.0q2.2 -2.4 4.4 0M367.4 283.2q2.2 -2.4 4.4 0M378.6 451.3q2.2 -2.4 4.4 0M381.1 434.5q2.2 -2.4 4.4 0M383.5 417.7q2.2 -2.4 4.4 0M377.8 396.7q2.2 -2.4 4.4 0M380.3 379.9q2.2 -2.4 4.4 0M382.7 363.1q2.2 -2.4 4.4 0M377.0 342.1q2.2 -2.4 4.4 0M379.4 325.3q2.2 -2.4 4.4 0M381.9 308.5q2.2 -2.4 4.4 0M384.4 291.7q2.2 -2.4 4.4 0M395.5 459.8q2.2 -2.4 4.4 0M398.0 443.0q2.2 -2.4 4.4 0M400.5 426.1q2.2 -2.4 4.4 0M394.7 405.2q2.2 -2.4 4.4 0M397.2 388.4q2.2 -2.4 4.4 0M399.6 371.5q2.2 -2.4 4.4 0M393.9 350.6q2.2 -2.4 4.4 0M396.4 333.8q2.2 -2.4 4.4 0M398.8 316.9q2.2 -2.4 4.4 0M401.3 300.1q2.2 -2.4 4.4 0M412.5 468.2q2.2 -2.4 4.4 0M414.9 451.4q2.2 -2.4 4.4 0M417.4 434.6q2.2 -2.4 4.4 0M411.7 413.7q2.2 -2.4 4.4 0M414.1 396.8q2.2 -2.4 4.4 0M416.6 380.0q2.2 -2.4 4.4 0M410.8 359.1q2.2 -2.4 4.4 0M413.3 342.2q2.2 -2.4 4.4 0M415.8 325.4q2.2 -2.4 4.4 0M418.2 308.6q2.2 -2.4 4.4 0M429.4 476.7q2.2 -2.4 4.4 0M431.9 459.9q2.2 -2.4 4.4 0M434.3 443.1q2.2 -2.4 4.4 0M428.6 422.1q2.2 -2.4 4.4 0M431.0 405.3q2.2 -2.4 4.4 0M433.5 388.5q2.2 -2.4 4.4 0M427.8 367.5q2.2 -2.4 4.4 0M430.2 350.7q2.2 -2.4 4.4 0M432.7 333.9q2.2 -2.4 4.4 0M435.1 317.0q2.2 -2.4 4.4 0M446.3 485.2q2.2 -2.4 4.4 0M448.8 468.3q2.2 -2.4 4.4 0M451.3 451.5q2.2 -2.4 4.4 0M445.5 430.6q2.2 -2.4 4.4 0M448.0 413.8q2.2 -2.4 4.4 0M450.4 396.9q2.2 -2.4 4.4 0M444.7 376.0q2.2 -2.4 4.4 0M447.2 359.2q2.2 -2.4 4.4 0M449.6 342.3q2.2 -2.4 4.4 0M452.1 325.5q2.2 -2.4 4.4 0M463.3 493.6q2.2 -2.4 4.4 0M465.7 476.8q2.2 -2.4 4.4 0M468.2 460.0q2.2 -2.4 4.4 0M462.4 439.1q2.2 -2.4 4.4 0M464.9 422.2q2.2 -2.4 4.4 0M467.4 405.4q2.2 -2.4 4.4 0M461.6 384.5q2.2 -2.4 4.4 0M464.1 367.6q2.2 -2.4 4.4 0M466.5 350.8q2.2 -2.4 4.4 0M469.0 334.0q2.2 -2.4 4.4 0M480.2 502.1q2.2 -2.4 4.4 0M482.7 485.3q2.2 -2.4 4.4 0M485.1 468.4q2.2 -2.4 4.4 0M479.4 447.5q2.2 -2.4 4.4 0M481.8 430.7q2.2 -2.4 4.4 0M484.3 413.9q2.2 -2.4 4.4 0M478.6 392.9q2.2 -2.4 4.4 0M481.0 376.1q2.2 -2.4 4.4 0M483.5 359.3q2.2 -2.4 4.4 0M485.9 342.4q2.2 -2.4 4.4 0M497.1 510.6q2.2 -2.4 4.4 0M499.6 493.7q2.2 -2.4 4.4 0M502.0 476.9q2.2 -2.4 4.4 0M496.3 456.0q2.2 -2.4 4.4 0M498.8 439.2q2.2 -2.4 4.4 0M501.2 422.3q2.2 -2.4 4.4 0M495.5 401.4q2.2 -2.4 4.4 0M497.9 384.6q2.2 -2.4 4.4 0M500.4 367.7q2.2 -2.4 4.4 0M502.9 350.9q2.2 -2.4 4.4 0"/></g><g><path class="zone ok" d="M357.4 634.1L458.5 684.6L387.5 720.1L286.4 669.6Z"/></g><g><path class="blk" d="M378.5 460.2L509.5 525.7L509.5 343.8L378.5 278.2Z"/><path class="blk-g" d="M400.3 471.1L400.3 289.2M422.2 482.0L422.2 300.1M444.0 492.9L444.0 311.0M465.8 503.9L465.8 321.9M487.7 514.8L487.7 332.8M378.5 305.0L509.5 370.5M378.5 331.7L509.5 397.3M378.5 358.5L509.5 424.0M378.5 385.3L509.5 450.8M378.5 412.0L509.5 477.5M378.5 438.8L509.5 504.3"/><g class="tb c-st"><path class="tb-o" d="M374.6 275.4L511.2 343.7" style="stroke-width:4.76"/><path class="tb-b" d="M374.6 275.4L511.2 343.7" style="stroke-width:3.86"/><path class="tb-h" d="M375.0 274.8L511.5 343.1" style="stroke-width:1.16"/></g></g><g><path d="M159.2 504.3L230.2 539.8L224.7 542.5L153.7 507.1Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M230.2 545.2L224.7 547.9L224.7 542.5L230.2 539.8Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M224.7 547.9L153.7 512.4L153.7 507.1L224.7 542.5Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M141.7 513.1L212.7 548.6L207.3 551.3L136.3 515.8Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M212.7 553.9L207.3 556.6L207.3 551.3L212.7 548.6Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M207.3 556.6L136.3 521.1L136.3 515.8L207.3 551.3Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M124.2 521.8L195.2 557.3L189.8 560L118.8 524.5Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M195.2 562.6L189.8 565.4L189.8 560L195.2 557.3Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M189.8 565.4L118.8 529.9L118.8 524.5L189.8 560Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M163.6 500.5L229.1 533.3L185.4 555.1L119.9 522.4Z" style="fill:hsl(30 40% 74%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M229.1 537.6L185.4 559.5L185.4 555.1L229.1 533.3Z" style="fill:hsl(30 40% 66%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M185.4 559.5L119.9 526.7L119.9 522.4L185.4 555.1Z" style="fill:hsl(30 40% 57%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M165.2 496.7L230.7 529.4L187.1 551.3L121.5 518.5Z" style="fill:hsl(30 40% 74%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M230.7 533.8L187.1 555.6L187.1 551.3L230.7 529.4Z" style="fill:hsl(30 40% 66%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M187.1 555.6L121.5 522.8L121.5 518.5L187.1 551.3Z" style="fill:hsl(30 40% 57%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M163.6 491.2L229.1 523.9L185.4 545.8L119.9 513Z" style="fill:hsl(30 40% 74%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M229.1 528.3L185.4 550.1L185.4 545.8L229.1 523.9Z" style="fill:hsl(30 40% 66%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M185.4 550.1L119.9 517.3L119.9 513L185.4 545.8Z" style="fill:hsl(30 40% 57%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M165.2 487.3L230.7 520.1L187.1 541.9L121.5 509.1Z" style="fill:hsl(30 40% 74%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M230.7 524.4L187.1 546.3L187.1 541.9L230.7 520.1Z" style="fill:hsl(30 40% 66%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M187.1 546.3L121.5 513.5L121.5 509.1L187.1 541.9Z" style="fill:hsl(30 40% 57%);fill-opacity:1;stroke:hsl(30 40% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M157.3 482.2L225 516L220.1 518.5L152.4 484.6Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M225 522L220.1 524.5L220.1 518.5L225 516Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M220.1 524.5L152.4 490.6L152.4 484.6L220.1 518.5Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M143.1 489.3L210.8 523.1L205.9 525.6L138.2 491.7Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M210.8 529.1L205.9 531.6L205.9 525.6L210.8 523.1Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M205.9 531.6L138.2 497.7L138.2 491.7L205.9 525.6Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M128.9 496.4L196.6 530.2L191.7 532.7L124 498.8Z" style="fill:hsl(26 34% 62%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M196.6 536.2L191.7 538.7L191.7 532.7L196.6 530.2Z" style="fill:hsl(26 34% 54%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M191.7 538.7L124 504.8L124 498.8L191.7 532.7Z" style="fill:hsl(26 34% 45%);fill-opacity:1;stroke:hsl(26 34% 20%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/></g><g><path d="M161.4 473.1L237.8 511.3L187.6 536.4L111.1 498.2Z" style="fill:hsl(48 16% 78%);fill-opacity:1;stroke:hsl(48 16% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M237.8 544.1L187.6 569.2L187.6 536.4L237.8 511.3Z" style="fill:hsl(48 16% 70%);fill-opacity:1;stroke:hsl(48 16% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M187.6 569.2L111.1 531L111.1 498.2L187.6 536.4Z" style="fill:hsl(48 16% 61%);fill-opacity:1;stroke:hsl(48 16% 38%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path class="blk-g" d="M180.5 482.6L130.3 507.8M218.7 501.7L168.5 526.9M111.1 514.2L187.6 552.5"/></g><g><path d="M460.7 515.6L476 523.3L469.4 526.5L454.1 518.9Z" style="fill:hsl(212 14% 56%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M476 526.6L469.4 529.9L469.4 526.5L476 523.3Z" style="fill:hsl(212 14% 48%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M469.4 529.9L454.1 522.2L454.1 518.9L469.4 526.5Z" style="fill:hsl(212 14% 39%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M384.2 553.8L399.5 561.5L392.9 564.8L377.6 557.1Z" style="fill:hsl(212 14% 56%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M399.5 564.8L392.9 568.1L392.9 564.8L399.5 561.5Z" style="fill:hsl(212 14% 48%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M392.9 568.1L377.6 560.5L377.6 557.1L392.9 564.8Z" style="fill:hsl(212 14% 39%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><g class="tb c-st"><path class="tb-o" d="M465.0 521.1L465.0 417.4" style="stroke-width:4.76"/><path class="tb-b" d="M465.0 521.1L465.0 417.4" style="stroke-width:3.86"/><path class="tb-h" d="M464.3 521.1L464.3 417.4" style="stroke-width:1.16"/></g><g class="tb c-st"><path class="tb-o" d="M388.6 559.3L388.6 455.6" style="stroke-width:4.76"/><path class="tb-b" d="M388.6 559.3L388.6 455.6" style="stroke-width:3.86"/><path class="tb-h" d="M387.9 559.3L387.9 455.6" style="stroke-width:1.16"/></g><path class="shield" d="M465 513.7L388.6 551.9L388.6 458.3L465 420.1Z"/><g class="tb c-st"><path class="tb-o" d="M465.0 417.4L388.6 455.6" style="stroke-width:4.38"/><path class="tb-b" d="M465.0 417.4L388.6 455.6" style="stroke-width:3.48"/><path class="tb-h" d="M465.3 418.0L388.9 456.2" style="stroke-width:1.04"/></g></g><g><g class="tb c-st"><path class="tb-o" d="M437.7 538.1L437.7 477.9" style="stroke-width:5.15"/><path class="tb-b" d="M437.7 538.1L437.7 477.9" style="stroke-width:4.25"/><path class="tb-h" d="M437.0 538.1L437.0 477.9" style="stroke-width:1.27"/></g><g class="tb c-st"><path class="tb-o" d="M483.6 561.0L483.6 500.8" style="stroke-width:5.15"/><path class="tb-b" d="M483.6 561.0L483.6 500.8" style="stroke-width:4.25"/><path class="tb-h" d="M482.8 561.0L482.8 500.8" style="stroke-width:1.27"/></g><g class="tb c-st"><path class="tb-o" d="M411.5 551.2L411.5 491.0" style="stroke-width:5.15"/><path class="tb-b" d="M411.5 551.2L411.5 491.0" style="stroke-width:4.25"/><path class="tb-h" d="M410.7 551.2L410.7 491.0" style="stroke-width:1.27"/></g><g class="tb c-st"><path class="tb-o" d="M457.4 574.1L457.4 513.9" style="stroke-width:5.15"/><path class="tb-b" d="M457.4 574.1L457.4 513.9" style="stroke-width:4.25"/><path class="tb-h" d="M456.6 574.1L456.6 513.9" style="stroke-width:1.27"/></g><path d="M437.7 470.6L490.1 496.8L457.4 513.2L405 487Z" style="fill:hsl(212 14% 56%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M490.1 500.8L457.4 517.2L457.4 513.2L490.1 496.8Z" style="fill:hsl(212 14% 48%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M457.4 517.2L405 491L405 487L457.4 513.2Z" style="fill:hsl(212 14% 39%);fill-opacity:1;stroke:hsl(212 14% 14%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M406 464.1L498.9 510.5L490.1 514.9L397.3 468.5Z" style="fill:hsl(210 10% 74%);fill-opacity:1;stroke:hsl(210 10% 32%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M498.9 513.2L490.1 517.5L490.1 514.9L498.9 510.5Z" style="fill:hsl(210 10% 66%);fill-opacity:1;stroke:hsl(210 10% 32%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M490.1 517.5L397.3 471.1L397.3 468.5L490.1 514.9Z" style="fill:hsl(210 10% 57%);fill-opacity:1;stroke:hsl(210 10% 32%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M406 457.4L498.9 503.8L496.7 504.9L403.9 458.5Z" style="fill:hsl(210 10% 70%);fill-opacity:1;stroke:hsl(210 10% 28%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M498.9 510.5L496.7 511.6L496.7 504.9L498.9 503.8Z" style="fill:hsl(210 10% 62%);fill-opacity:1;stroke:hsl(210 10% 28%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M496.7 511.6L403.9 465.2L403.9 458.5L496.7 504.9Z" style="fill:hsl(210 10% 53%);fill-opacity:1;stroke:hsl(210 10% 28%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/></g><g><path d="M301.2 552.2L321.9 562.6L301.2 573L280.4 562.6Z" style="fill:hsl(212 12% 42%);fill-opacity:1;stroke:hsl(212 12% 6%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M321.9 565.9L301.2 576.3L301.2 573L321.9 562.6Z" style="fill:hsl(212 12% 34%);fill-opacity:1;stroke:hsl(212 12% 6%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M301.2 576.3L280.4 565.9L280.4 562.6L301.2 573Z" style="fill:hsl(212 12% 25%);fill-opacity:1;stroke:hsl(212 12% 6%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M308.8 566.4L305.8 567.5L302.1 568L298.4 567.8L295 567L292.3 565.7L290.7 564L290.4 562.1L291.4 560.3L293.5 558.8L296.6 557.7L300.2 557.2L304 557.4L307.4 558.1L310 559.5L311.6 561.2L312 563L311 564.9Z" style="fill:hsl(6 56% 43%);stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M290.4 518.6L312 519.6L312 563L290.4 562.1Z" style="fill:hsl(6 56% 44%);stroke:none"/><path d="M290.4 518.6L290.4 562.1M312 519.6L312 563" style="fill:none;stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M308.8 522.9L305.8 524L302.1 524.5L298.4 524.3L295 523.5L292.3 522.2L290.7 520.5L290.4 518.6L291.4 516.8L293.5 515.3L296.6 514.2L300.2 513.7L304 513.9L307.4 514.7L310 516L311.6 517.7L312 519.6L311 521.4Z" style="fill:hsl(6 56% 60%);stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M306.9 522L304.6 522.8L301.9 523.1L299.1 523L296.5 522.4L294.5 521.4L293.4 520.2L293.1 518.7L293.8 517.4L295.5 516.2L297.8 515.4L300.5 515.1L303.3 515.2L305.8 515.8L307.8 516.8L309 518.1L309.3 519.5L308.5 520.8Z" style="fill:hsl(6 56% 43%);stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M293.1 514.7L309.3 515.4L309.3 519.5L293.1 518.7Z" style="fill:hsl(6 56% 44%);stroke:none"/><path d="M293.1 514.7L293.1 518.7M309.3 515.4L309.3 519.5" style="fill:none;stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M306.9 518L304.6 518.8L301.9 519.1L299.1 519L296.5 518.4L294.5 517.4L293.4 516.1L293.1 514.7L293.8 513.4L295.5 512.2L297.8 511.4L300.5 511L303.3 511.2L305.8 511.8L307.8 512.8L309 514L309.3 515.4L308.5 516.8Z" style="fill:hsl(6 56% 60%);stroke:hsl(6 56% 18%);stroke-width:.6;stroke-linejoin:round"/><path d="M303.5 516.2L302.6 516.6L301.5 516.7L300.4 516.7L299.3 516.4L298.5 516L298.1 515.5L298 514.9L298.3 514.4L298.9 513.9L299.8 513.6L300.9 513.5L302 513.5L303.1 513.8L303.8 514.2L304.3 514.7L304.4 515.2L304.1 515.8Z" style="fill:hsl(212 12% 25%);stroke:hsl(212 12% 6%);stroke-width:.6;stroke-linejoin:round"/><path d="M298 507.6L304.4 507.9L304.4 515.2L298 514.9Z" style="fill:hsl(212 12% 26%);stroke:none"/><path d="M298 507.6L298 514.9M304.4 507.9L304.4 515.2" style="fill:none;stroke:hsl(212 12% 6%);stroke-width:.6;stroke-linejoin:round"/><path d="M303.5 508.9L302.6 509.2L301.5 509.3L300.4 509.3L299.3 509.1L298.5 508.7L298.1 508.2L298 507.6L298.3 507L298.9 506.6L299.8 506.3L300.9 506.1L302 506.2L303.1 506.4L303.8 506.8L304.3 507.3L304.4 507.9L304.1 508.4Z" style="fill:hsl(212 12% 42%);stroke:hsl(212 12% 6%);stroke-width:.6;stroke-linejoin:round"/><g class="tb c-dark"><path class="tb-o" d="M299.6 508.2L306.1 508.6" style="stroke-width:3.22"/><path class="tb-b" d="M299.6 508.2L306.1 508.6" style="stroke-width:2.32"/><path class="tb-h" d="M299.6 507.8L306.1 508.2" style="stroke-width:0.70"/></g><path class="hose" d="M297.4 510.8L287.5 522L287 544.2" style="stroke-width:2.93"/><path class="ext-lbl" d="M287.9 546.4L298.8 551.8L298.8 536.4L287.9 531Z"/></g><g><g class="wk wk-lime"><path class="wk-pants-o" d="M330.8 504.8L330.8 534.2" style="stroke-width:14.52"/><path class="wk-pants" d="M330.8 504.8L330.8 534.2" style="stroke-width:13.52"/><path class="wk-pants-o" d="M330.8 534.2L330.8 563.6" style="stroke-width:13.36"/><path class="wk-pants" d="M330.8 534.2L330.8 563.6" style="stroke-width:12.36"/><path class="wk-boot-o" d="M330.8 563.6L340.5 561.7" style="stroke-width:12.58"/><path class="wk-boot" d="M330.8 563.6L340.5 561.7" style="stroke-width:11.58"/><path class="wk-pants-o" d="M335.0 512.6L335.0 542.0" style="stroke-width:14.52"/><path class="wk-pants" d="M335.0 512.6L335.0 542.0" style="stroke-width:13.52"/><path class="wk-pants-o" d="M335.0 542.0L335.0 571.5" style="stroke-width:13.36"/><path class="wk-pants" d="M335.0 542.0L335.0 571.5" style="stroke-width:12.36"/><path class="wk-boot-o" d="M335.0 571.5L344.7 569.5" style="stroke-width:12.58"/><path class="wk-boot" d="M335.0 571.5L344.7 569.5" style="stroke-width:11.58"/><path class="wk-sleeve-o" d="M328.6 463.9L349.9 493.1" style="stroke-width:10.27"/><path class="wk-sleeve" d="M328.6 463.9L349.9 493.1" style="stroke-width:9.27"/><circle class="wk-hand" cx="349.9" cy="493.1" r="4.8"/><path class="wk-pants-o" d="M332.9 512.7L332.9 500.7" style="stroke-width:28.03"/><path class="wk-pants" d="M332.9 512.7L332.9 500.7" style="stroke-width:27.03"/><path class="wk-vest-o" d="M332.9 502.0L332.9 469.9" style="stroke-width:28.42"/><path class="wk-vest" d="M332.9 502.0L332.9 469.9" style="stroke-width:27.42"/><path class="wk-band" d="M319.6 494.0L346.2 494.0" style="stroke-width:4.79"/><path class="wk-band" d="M319.6 484.0L346.2 484.0" style="stroke-width:4.79"/><path class="wk-sleeve-o" d="M337.2 479.9L345.3 524.0" style="stroke-width:10.27"/><path class="wk-sleeve" d="M337.2 479.9L345.3 524.0" style="stroke-width:9.27"/><circle class="wk-hand" cx="345.3" cy="524.0" r="4.8"/><g transform="rotate(0.0 334.0 454.4)"><circle class="wk-head" cx="334.0" cy="454.4" r="10.0"/><path class="wk-helmet" d="M321.7 453.2A12.2 11.6 0 0 1 346.2 453.2Z"/><path class="wk-brim" d="M318.9 453.4L349.0 453.4" style="stroke-width:2.63"/></g></g></g><g><g class="wk"><path class="wk-pants-o" d="M484.3 510.7L488.4 541.8" style="stroke-width:14.52"/><path class="wk-pants" d="M484.3 510.7L488.4 541.8" style="stroke-width:13.52"/><path class="wk-pants-o" d="M488.4 541.8L492.6 572.9" style="stroke-width:13.36"/><path class="wk-pants" d="M488.4 541.8L492.6 572.9" style="stroke-width:12.36"/><path class="wk-boot-o" d="M492.6 572.9L485.5 570.2" style="stroke-width:12.58"/><path class="wk-boot" d="M492.6 572.9L485.5 570.2" style="stroke-width:11.58"/><path class="wk-sleeve-o" d="M485.1 468.9L463.6 469.2" style="stroke-width:10.27"/><path class="wk-sleeve" d="M485.1 468.9L463.6 469.2" style="stroke-width:9.27"/><circle class="wk-hand" cx="463.6" cy="469.2" r="4.8"/><path class="wk-pants-o" d="M472.8 516.5L477.0 547.5" style="stroke-width:14.52"/><path class="wk-pants" d="M472.8 516.5L477.0 547.5" style="stroke-width:13.52"/><path class="wk-pants-o" d="M477.0 547.5L481.1 578.6" style="stroke-width:13.36"/><path class="wk-pants" d="M477.0 547.5L481.1 578.6" style="stroke-width:12.36"/><path class="wk-boot-o" d="M481.1 578.6L474.1 575.9" style="stroke-width:12.58"/><path class="wk-boot" d="M481.1 578.6L474.1 575.9" style="stroke-width:11.58"/><path class="wk-sleeve-o" d="M461.6 480.6L436.4 488.2" style="stroke-width:10.27"/><path class="wk-sleeve" d="M461.6 480.6L436.4 488.2" style="stroke-width:9.27"/><circle class="wk-hand" cx="436.4" cy="488.2" r="4.8"/><path class="wk-pants-o" d="M479.1 517.9L477.4 505.1" style="stroke-width:28.03"/><path class="wk-pants" d="M479.1 517.9L477.4 505.1" style="stroke-width:27.03"/><path class="wk-vest-o" d="M477.6 506.6L473.0 472.7" style="stroke-width:28.42"/><path class="wk-vest" d="M477.6 506.6L473.0 472.7" style="stroke-width:27.42"/><path class="wk-band" d="M463.3 499.8L489.6 496.3" style="stroke-width:4.79"/><path class="wk-band" d="M461.9 489.3L488.2 485.8" style="stroke-width:4.79"/><g transform="rotate(-7.6 470.0 456.2)"><circle class="wk-head" cx="470.0" cy="456.2" r="10.0"/><path class="wk-helmet" d="M457.8 455.0A12.2 11.6 0 0 1 482.3 455.0Z"/><path class="wk-brim" d="M455.0 455.2L485.1 455.2" style="stroke-width:2.63"/></g></g><path class="tool-o" d="M460.7 490.4L474.9 491.9" style="stroke-width:11.58"/><path class="tool" d="M460.7 490.4L474.9 491.9" style="stroke-width:8.50"/><path class="gdisc on" style="opacity:1.00" d="M465.6 494.2L462.3 495.3L458.5 495.7L454.6 495.3L451.4 494.2L449.2 492.6L448.4 490.7L449.2 488.7L451.4 487.1L454.6 486L458.5 485.6L462.3 486L465.6 487.1L467.8 488.7L468.5 490.7L467.8 492.6Z"/></g><g><path d="M358 642.2L441 683.7L395.1 706.7L312.1 665.2Z" style="fill:hsl(32 34% 68%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M441 686.1L395.1 709L395.1 706.7L441 683.7Z" style="fill:hsl(32 34% 60%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M395.1 709L312.1 667.5L312.1 665.2L395.1 706.7Z" style="fill:hsl(32 34% 51%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M356.9 638.8L439.9 680.3L435.5 682.4L352.5 640.9Z" style="fill:hsl(32 34% 68%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M439.9 684.3L435.5 686.5L435.5 682.4L439.9 680.3Z" style="fill:hsl(32 34% 60%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M435.5 686.5L352.5 645L352.5 640.9L435.5 682.4Z" style="fill:hsl(32 34% 51%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M337.2 648.6L420.2 690.1L415.9 692.3L332.9 650.8Z" style="fill:hsl(32 34% 68%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M420.2 694.1L415.9 696.3L415.9 692.3L420.2 690.1Z" style="fill:hsl(32 34% 60%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M415.9 696.3L332.9 654.8L332.9 650.8L415.9 692.3Z" style="fill:hsl(32 34% 51%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M317.6 658.4L400.6 699.9L396.2 702.1L313.2 660.6Z" style="fill:hsl(32 34% 68%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M400.6 703.9L396.2 706.1L396.2 702.1L400.6 699.9Z" style="fill:hsl(32 34% 60%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M396.2 706.1L313.2 664.6L313.2 660.6L396.2 702.1Z" style="fill:hsl(32 34% 51%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M358 633L445.4 676.7L395.1 701.8L307.7 658.1Z" style="fill:hsl(32 34% 68%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M445.4 679.7L395.1 704.8L395.1 701.8L445.4 676.7Z" style="fill:hsl(32 34% 60%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M395.1 704.8L307.7 661.1L307.7 658.1L395.1 701.8Z" style="fill:hsl(32 34% 51%);fill-opacity:1;stroke:hsl(32 34% 26%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M360.7 624.9L446.5 667.8L396.2 692.9L310.5 650Z" style="fill:hsl(205 22% 96%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M446.5 676.2L396.2 701.3L396.2 692.9L446.5 667.8Z" style="fill:hsl(205 22% 94%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M396.2 701.3L310.5 658.4L310.5 650L396.2 692.9Z" style="fill:hsl(205 22% 85%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M355.5 616.1L442.9 659.8L392.7 684.9L305.3 641.2Z" style="fill:hsl(205 16% 96%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M442.9 668.1L392.7 693.3L392.7 684.9L442.9 659.8Z" style="fill:hsl(205 16% 88%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M392.7 693.3L305.3 649.6L305.3 641.2L392.7 684.9Z" style="fill:hsl(205 16% 79%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M359.4 607.4L445.9 650.7L395.7 675.8L309.1 632.5Z" style="fill:hsl(205 22% 96%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M445.9 659L395.7 684.2L395.7 675.8L445.9 650.7Z" style="fill:hsl(205 22% 94%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M395.7 684.2L309.1 640.9L309.1 632.5L395.7 675.8Z" style="fill:hsl(205 22% 85%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M355.3 598.3L442.6 642L392.4 667.1L305 623.4Z" style="fill:hsl(205 16% 96%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M442.6 650.3L392.4 675.5L392.4 667.1L442.6 642Z" style="fill:hsl(205 16% 88%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M392.4 675.5L305 631.8L305 623.4L392.4 667.1Z" style="fill:hsl(205 16% 79%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M360.4 589.7L446.7 632.9L396.5 658L310.2 614.9Z" style="fill:hsl(205 22% 96%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M446.7 641.2L396.5 666.4L396.5 658L446.7 632.9Z" style="fill:hsl(205 22% 94%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M396.5 666.4L310.2 623.2L310.2 614.9L396.5 658Z" style="fill:hsl(205 22% 85%);fill-opacity:1;stroke:hsl(205 22% 64%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M357.4 581.5L444.8 625.1L394.6 650.3L307.2 606.6Z" style="fill:hsl(205 16% 96%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M444.8 633.5L394.6 658.6L394.6 650.3L444.8 625.1Z" style="fill:hsl(205 16% 88%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/><path d="M394.6 658.6L307.2 614.9L307.2 606.6L394.6 650.3Z" style="fill:hsl(205 16% 79%);fill-opacity:1;stroke:hsl(205 16% 58%);stroke-opacity:1;stroke-width:.6;stroke-linejoin:round"/></g><g style="opacity:1.00"><circle class="arc-c" cx="451.9" cy="490.1" r="1.4"/><path class="spark-tr" style="opacity:0.35" d="M443.4 484.3L442.3 491.7"/><circle class="spark-pt" cx="442.3" cy="491.7" r="1.3" style="opacity:0.35"/><path class="spark-tr" style="opacity:0.58" d="M449.9 483.8L448.1 478.9"/><circle class="spark-pt" cx="448.1" cy="478.9" r="1.3" style="opacity:0.58"/><path class="spark-tr" style="opacity:0.94" d="M449.8 470.8L449.4 471.5"/><circle class="spark-pt" cx="449.4" cy="471.5" r="1.3" style="opacity:0.94"/><path class="spark-tr" style="opacity:0.32" d="M451.6 489.7L447.9 486.3"/><circle class="spark-pt" cx="447.9" cy="486.3" r="1.3" style="opacity:0.32"/><path class="spark-tr" style="opacity:0.93" d="M441.5 481.4L438.4 482.4"/><circle class="spark-pt" cx="438.4" cy="482.4" r="1.3" style="opacity:0.93"/><path class="spark-tr" style="opacity:0.63" d="M437.4 490.3L435.3 498.0"/><circle class="spark-pt" cx="435.3" cy="498.0" r="1.3" style="opacity:0.63"/><path class="spark-tr" style="opacity:0.83" d="M445.7 475.7L443.1 471.9"/><circle class="spark-pt" cx="443.1" cy="471.9" r="1.3" style="opacity:0.83"/><path class="spark-tr" style="opacity:0.82" d="M444.9 467.3L443.6 470.0"/><circle class="spark-pt" cx="443.6" cy="470.0" r="1.3" style="opacity:0.82"/></g><g class="fl"><path class="fl-h" d="M451.9 490.1L435.5 482.8L435.5 537.7" style="stroke-width:4.800000000000001;stroke-dashoffset:-4.8"/><path class="fl-l" d="M451.9 490.1L435.5 482.8L435.5 537.7" style="stroke-width:2.6;stroke-dashoffset:-4.8"/><path class="fl-a" d="M435.5 543.1L430.6 532.3L440.5 532.3Z"/></g><g class="mk mk-ok" transform="translate(429.4 409.8) scale(1.00)" style="opacity:1.00"><circle r="13"/><path class="mk-p" d="M-6.6 0.3L-1.8 5.1L6.9 -4.8"/></g><text class="nt " x="449.4" y="413.8" style="opacity:1.00">火花擋在屏內</text><text class="nt " x="172.7" y="588.5" style="opacity:0.50">完工後留守巡檢</text></g><g class="cl-lead"><g data-li="0"><path d="M343.8 429.6L363.8 367.6"/><circle cx="343.8" cy="429.6" r="2.2"/></g><g data-li="1"><path d="M451.9 484.7L435.9 380.7"/><circle cx="451.9" cy="484.7" r="2.2"/></g><g data-li="2"><path d="M354.7 447.3L394.7 351.3"/><circle cx="354.7" cy="447.3" r="2.2"/></g><g data-li="3"><path d="M467.2 358.7L517.2 324.7"/><circle cx="467.2" cy="358.7" r="2.2"/></g><g data-li="4"><path d="M349.3 663.7L359.3 707.7"/><circle cx="349.3" cy="663.7" r="2.2"/></g><g data-li="5"><path d="M509.8 434.6L549.8 428.6"/><circle cx="509.8" cy="434.6" r="2.2"/></g><g data-li="6"><path d="M332.9 453.9L302.9 419.9"/><circle cx="332.9" cy="453.9" r="2.2"/></g><g data-li="7"><path d="M616.8 372.4L626.8 332.4"/><circle cx="616.8" cy="372.4" r="2.2"/></g></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="lit" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z"/><path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/></svg>磚紅＝危害材料、火花飛濺路徑（移動虛線）、起火與延燒範圍；✕ 錯誤、✓ 正確</span><span class="iso-key"><svg class="iso-swatch" data-mark="line" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>白色板堆＝保麗龍、米黃牆面＝PU 噴塗發泡、卡其色＝防火毯、半透明屏＝擋火屏、深藍虛線＝動火範圍與存放區（示意）</span></span><span class="iso-caption">保麗龍與發泡材遇火示意（以室內施工樓層為例：後牆內側已噴 PU 發泡保溫，地上堆放保麗龍板與模板木料，鏡頭依步驟拉近）。保麗龍（發泡聚苯乙烯）與 PU 發泡材質輕、多孔，遇到焊接、切割、砂輪研磨的火星即可引燃，延燒速度遠快於木料，受熱熔融滴落形成流淌火，燃燒時產生大量濃黑煙與有毒氣體，室內煙層下降很快，常造成人員來不及逃生。動火作業前應依規定申請動火許可：把保麗龍等發泡材搬出動火範圍集中存放；已施工、搬不走的 PU 牆面與其他可燃物以防火毯覆蓋，火花飛濺方向架設擋火屏；監火人攜帶滅火器在場監視，完工後留守巡檢，確認沒有悶燒。圖中起火秒數、動火範圍與存放距離皆為示意，實際依職業安全衛生設施規則、營造安全衛生設施標準、消防法、施工計畫與相關法規辦理。</span></figcaption></figure></main><script type="module">const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+const KIT = { iso: iso, depthOf: depthOf, pathOf: pathOf, cylinder: cylinder, solidSvg: solidSvg, lineSvg: lineSvg, dotsSvg: dotsSvg, slabOf: slabOf, haloOf: haloOf, cameraOf: cameraOf };
+(() => {
+  const LB = [{"i":0,"alt":-1,"steps":[0],"text":["遇火星即燃的發泡材"],"side":"B","e":[363.7894017094018,367.5679624538692]},{"i":1,"alt":-1,"steps":[1],"text":["✕ 保麗龍旁直接動火"],"side":"B","e":[435.9210940170941,380.70124989451995]},{"i":2,"alt":-1,"steps":[2],"text":["✕ 保麗龍延燒極快"],"side":"B","e":[394.71179487179495,351.28926669835533]},{"i":3,"alt":-1,"steps":[3],"text":["✕ 火爬上 PU 牆面"],"side":"B","e":[517.2124444444445,324.699465165733]},{"i":4,"alt":-1,"steps":[4],"text":["✓ 搬出動火範圍"],"side":"T","e":[359.25059829059836,707.6822146908497]},{"i":5,"alt":-1,"steps":[5],"text":["✓ 防火毯・擋火屏"],"side":"R","e":[549.8097777777779,428.59895118449333]},{"i":6,"alt":-1,"steps":[6],"text":["✓ 監火人＋滅火器"],"side":"B","e":[302.8670085470086,419.8538490556633]},{"i":7,"alt":-1,"steps":[7],"text":["每次動火前逐項確認"],"side":"B","e":[626.8492307692309,332.3636030785966]}];
+  const stage = document.querySelector(".iso-stage"), svg = stage.querySelector("svg");
+  const layer = document.createElement("div"); layer.className = "cl-layer"; stage.appendChild(layer);
+  const els = LB.map((l) => { const el = document.createElement("span"); el.className = "cl-tag"; el.dataset.side = l.side; el.textContent = l.text[0]; layer.appendChild(el); return el; });
+  const gs = LB.map((l) => svg.querySelector('[data-li="' + l.i + '"]'));
+  function place() {
+    const sr = stage.getBoundingClientRect(), m = svg.getScreenCTM(); if (!m) return;
+    LB.forEach((l, k) => { const p = svg.createSVGPoint(); p.x = l.e[0]; p.y = l.e[1]; const q = p.matrixTransform(m); els[k].style.left = (q.x - sr.left) + "px"; els[k].style.top = (q.y - sr.top) + "px"; });
+  }
+  new ResizeObserver(place).observe(stage); if (document.fonts) document.fonts.ready.then(place);
+  let cs = -2, ca = -1;
+  window.ctaLabels = function (step, alt) {
+    alt = alt | 0; if (step === cs && alt === ca) return; cs = step; ca = alt;
+    LB.forEach((l, k) => {
+      const on = l.steps.includes(step) && (l.alt < 0 || l.alt === alt), seen = !on && (l.alt < 0 || l.alt === alt) && Math.min(...l.steps) < step;
+      els[k].classList.toggle("on", on); els[k].textContent = l.text[Math.min(alt, l.text.length - 1)];
+      gs[k].classList.toggle("on", on); gs[k].classList.toggle("seen", seen);
+    });
+    place();
+  };
+})();
+
+(()=>{const f=window.ctaLabels;if(!f)return;window.ctaLabels=function(s,a){f(s,a);const st=document.querySelector(".iso-stage");if(!st)return;const sr=st.getBoundingClientRect();st.querySelectorAll(".cl-tag.on").forEach((el)=>{el.style.marginLeft="0px";const r=el.getBoundingClientRect();let dx=0;if(r.left<sr.left+4)dx=sr.left+4-r.left;else if(r.right>sr.right-4)dx=sr.right-4-r.right;if(dx)el.style.marginLeft=dx+"px";});};})();
+const P = {"origin":[343.7894017094018,578.481974794247],"scale":6.105803397022503,"azimuth":45,"elevation":30};
+function makeWorker({ at, dep, KK }) {
+  const f1 = (v) => v.toFixed(1);
+  const R = Math.PI / 180;
+  return function worker(o, opt = {}) {
+    const s = opt.s ?? 1, dir = (opt.dir ?? 0) * R, pitch = (opt.pitch ?? 0) * R, roll = (opt.roll ?? 0) * R, pv = opt.pivot ?? 0;
+    const wp = opt.walk, sw = wp === undefined ? 0 : Math.sin(wp) * 26 * (opt.stride ?? 1);
+    const arr = (v, d) => (Array.isArray(v) ? v : [v ?? d, 7]);
+    const aL = arr(opt.armL, 8 - sw), aR = arr(opt.armR, 8 + sw);
+    const lL = (opt.legL ?? sw) * R, lR = (opt.legR ?? -sw) * R, kL = (opt.kneeL ?? (wp === undefined ? 0 : Math.max(0, -Math.cos(wp)) * 28)) * R, kR = (opt.kneeR ?? (wp === undefined ? 0 : Math.max(0, Math.cos(wp)) * 28)) * R;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll), cd = Math.cos(dir), sd = Math.sin(dir);
+    // 本體座標（x 右、y 前、z 上）→ 世界
+    const T = ([x, y, z]) => {
+      z -= pv;
+      const y1 = y * cp + z * sp;
+      let z1 = -y * sp + z * cp; // 前傾
+      const x1 = x * cr + z1 * sr;
+      z1 = -x * sr + z1 * cr; // 側倒
+      z1 += pv;
+      return [o[0] + (x1 * cd + y1 * sd) * s, o[1] + (-x1 * sd + y1 * cd) * s, o[2] + z1 * s];
+    };
+    const HIP = 8.8, SH = 14.3, TH = 4.4, AL = 6.4;
+    const leg = (sx, a, kn) => {
+      const h = [sx, 0, HIP], k = [sx, Math.sin(a) * TH, HIP - Math.cos(a) * TH], b = a - kn;
+      return [h, k, [sx, k[1] + Math.sin(b) * TH, k[2] - Math.cos(b) * TH]];
+    };
+    const arm = (sx, [up, out]) => {
+      const a = up * R, ob = out * R * Math.sign(sx), sh = [sx, 0, SH];
+      return [sh, [sx + Math.sin(ob) * AL, Math.sin(a) * AL * Math.cos(ob), SH - Math.cos(a) * AL * Math.cos(ob)]];
+    };
+    const LL = leg(-1.05, lL, kL), LR = leg(1.05, lR, kR), AL_ = arm(-2.15, aL), AR_ = arm(2.15, aR);
+    const W = { hip: T([0, 0, HIP]), sh: T([0, 0, SH]), head: T([0, 0.15, 16.9]), dring: T([0, -1.45, 13.2]), handL: T(AL_[1]), handR: T(AR_[1]), footL: T(LL[2]), footR: T(LR[2]) };
+    const ln = (a, b, w, c) => {
+      const A = at(a), B = at(b);
+      return `<path class="${c}-o" d="M${f1(A[0])} ${f1(A[1])}L${f1(B[0])} ${f1(B[1])}" style="stroke-width:${(w * KK * s + 1).toFixed(2)}"/><path class="${c}" d="M${f1(A[0])} ${f1(A[1])}L${f1(B[0])} ${f1(B[1])}" style="stroke-width:${(w * KK * s).toFixed(2)}"/>`;
+    };
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+    const items = [];
+    for (const L of [LL, LR]) {
+      const h = T(L[0]), k = T(L[1]), f = T(L[2]), toe = T([L[2][0], L[2][1] + 1.3, L[2][2] + 0.1]);
+      items.push([dep(mid(h, f)), ln(h, k, 1.75, "wk-pants") + ln(k, f, 1.6, "wk-pants") + ln(f, toe, 1.5, "wk-boot")]);
+    }
+    for (const A of [AL_, AR_]) {
+      const a = T(A[0]), b = T(A[1]);
+      items.push([dep(mid(a, b)), ln(a, b, 1.2, "wk-sleeve") + `<circle class="wk-hand" cx="${f1(at(b)[0])}" cy="${f1(at(b)[1])}" r="${f1(0.62 * KK * s)}"/>`]);
+    }
+    {
+      // 軀幹＋反光背心（兩道反光條）＋安全帶
+      const a = T([0, 0, HIP - 0.4]), b = T([0, 0, SH + 0.3]), A = at(a), B = at(b);
+      let sv = ln(T([0, 0, HIP - 0.6]), T([0, 0, HIP + 1.2]), 3.5, "wk-pants") + ln(T([0, 0, HIP + 1]), b, 3.55, "wk-vest");
+      const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = (-dy / l) * 1.72 * KK * s, ny = (dx / l) * 1.72 * KK * s;
+      for (const f of [0.42, 0.66]) { const cx = A[0] + dx * f, cy = A[1] + dy * f; sv += `<path class="wk-band" d="M${f1(cx - nx)} ${f1(cy - ny)}L${f1(cx + nx)} ${f1(cy + ny)}" style="stroke-width:${(0.62 * KK * s).toFixed(2)}"/>`; }
+      if (opt.harness) {
+        const P2 = (p) => { const q = at(T(p)); return f1(q[0]) + " " + f1(q[1]); };
+        const fy = Math.sign(dep(T([0, 1, 12])) - dep(T([0, -1, 12]))) || 1; // 看得到正面或背面
+        const y = 1.85 * fy;
+        sv += `<path class="wk-harness" d="M${P2([-1.5, y * 0.5, SH + 0.2])}L${P2([0.9, y, 10.4])}M${P2([1.5, y * 0.5, SH + 0.2])}L${P2([-0.9, y, 10.4])}M${P2([-1.85, y * 0.6, 10.3])}L${P2([1.85, y * 0.6, 10.3])}" style="stroke-width:${(0.5 * KK * s).toFixed(2)}"/>`;
+        if (fy < 0) { const D = at(W.dring); sv += `<circle class="wk-dring" cx="${f1(D[0])}" cy="${f1(D[1])}" r="${f1(0.55 * KK * s)}"/>`; }
+      }
+      items.push([dep(mid(a, b)), sv]);
+    }
+    {
+      // 頭＋安全帽（帽殼朝身體「上方」的畫面方向）
+      const H = at(W.head), N = at(T([0, 0.15, 14.6])), r = 1.3 * KK * s;
+      const ang = (Math.atan2(H[1] - N[1], H[0] - N[0]) / R + 90).toFixed(1);
+      items.push([dep(W.head) + 0.01, `<g transform="rotate(${ang} ${f1(H[0])} ${f1(H[1])})"><circle class="wk-head" cx="${f1(H[0])}" cy="${f1(H[1])}" r="${f1(r)}"/><path class="wk-helmet" d="M${f1(H[0] - r * 1.22)} ${f1(H[1] - r * 0.12)}A${f1(r * 1.22)} ${f1(r * 1.16)} 0 0 1 ${f1(H[0] + r * 1.22)} ${f1(H[1] - r * 0.12)}Z"/><path class="wk-brim" d="M${f1(H[0] - r * 1.5)} ${f1(H[1] - r * 0.1)}L${f1(H[0] + r * 1.5)} ${f1(H[1] - r * 0.1)}" style="stroke-width:${(0.34 * KK * s).toFixed(2)}"/></g>`]);
+    }
+    items.sort((a, b) => a[0] - b[0]);
+    const cls = "wk" + (opt.ghost ? " wk-ghost" : "") + (opt.hot ? " wk-hot" : "") + (opt.vest === "lime" ? " wk-lime" : "") + (opt.cls ? " " + opt.cls : "");
+    return { svg: `<g class="${cls}">${items.map((i) => i[1]).join("")}</g>`, key: dep(W.hip), ...W };
+  };
+}
+function makeScene(P, makeWorker) {
+  const { iso, depthOf, pathOf, solidSvg, slabOf, haloOf, cameraOf, lineSvg } = KIT;
+  const cam = cameraOf(P), KK = cam.k;
+  const at = (p) => iso(p, P);
+  const dep = (p) => depthOf(p, P);
+  const clamp01 = (u) => Math.max(0, Math.min(1, u));
+  const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const f1 = (v) => v.toFixed(1);
+  const worker = makeWorker({ at, dep, KK });
+  const poly = (p, closed) => pathOf(p.map(at), closed);
+  const ramp = (u, a, d = 0.6) => ease(clamp01((u - a) / d));
+  const win = (u, a, b, f = 0.35) => Math.min(ramp(u, a, f), 1 - ramp(u, b - f, f));
+  const G = (svg, o = 1, cls = "") => (o <= 0.01 || !svg ? "" : `<g${cls ? ` class="${cls}"` : ""}${o < 0.99 ? ` style="opacity:${o.toFixed(2)}"` : ""}>${svg}</g>`);
+  const dropIn = (svg, a, h = 7) => (a <= 0 ? "" : a >= 1 ? svg : `<g transform="translate(0 ${(-(1 - ease(a)) * h * cam.cosE * KK).toFixed(2)})" style="opacity:${Math.min(1, a * 1.6).toFixed(2)}">${svg}</g>`);
+
+  function tube(a, b, d, cls) {
+    const A = at(a), B = at(b), w = d * KK;
+    const dd = `M${f1(A[0])} ${f1(A[1])}L${f1(B[0])} ${f1(B[1])}`;
+    const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w * 0.18, oy = (dx / l) * w * 0.18;
+    const dh = `M${f1(A[0] - ox)} ${f1(A[1] - oy)}L${f1(B[0] - ox)} ${f1(B[1] - oy)}`;
+    return `<g class="tb ${cls}"><path class="tb-o" d="${dd}" style="stroke-width:${(w + 0.9).toFixed(2)}"/><path class="tb-b" d="${dd}" style="stroke-width:${w.toFixed(2)}"/><path class="tb-h" d="${dh}" style="stroke-width:${(w * 0.3).toFixed(2)}"/></g>`;
+  }
+  // 任意方塊（mat = [色相, 彩度, 明度]）；opt.hot 磚紅、opt.o 透明度
+  function obox(T, a, b, mat, opt = {}) {
+    const [x0, y0, z0] = a, [x1, y1, z1] = b;
+    const c = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]].map(T);
+    const F = [[4, 5, 6, 7], [0, 3, 2, 1], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+    const [h, s, l] = opt.hot ? [6, 54, 56] : mat;
+    let out = "";
+    for (const f of F) {
+      const p = f.map((i) => c[i]), e1 = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], e2 = [p[3][0] - p[0][0], p[3][1] - p[0][1], p[3][2] - p[0][2]];
+      const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], nl = Math.hypot(n[0], n[1], n[2]) || 1;
+      if (depthOf(n, P) <= 0) continue;
+      const li = Math.max(8, Math.min(96, l + 12 * (n[2] / nl) + 4 * (n[0] / nl) - 5 * (n[1] / nl)));
+      out += `<path d="${pathOf(p.map(at), true)}" style="fill:hsl(${h} ${s}% ${li.toFixed(0)}%);fill-opacity:${opt.o ?? 1};stroke:hsl(${h} ${s}% ${Math.max(6, l - (opt.edge ?? 30))}%);stroke-opacity:${opt.so ?? 1};stroke-width:.6;stroke-linejoin:round"/>`;
+    }
+    return out;
+  }
+  const ID = (p) => p;
+  const B = (a, b, mat, opt) => obox(ID, a, b, mat, opt);
+  function cylH(c, r, z0, z1, mat, opt = {}) {
+    const [h, s, l] = opt.hot ? [6, 54, 52] : mat, n = 18, top = [], bot = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; top.push(at([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, z1])); bot.push(at([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, z0])); }
+    let iL = 0, iR = 0; top.forEach((p, i) => { if (p[0] < top[iL][0]) iL = i; if (p[0] > top[iR][0]) iR = i; });
+    const sk = `stroke:hsl(${h} ${s}% ${Math.max(6, l - 30)}%);stroke-width:.6;stroke-linejoin:round`;
+    return `<path d="${pathOf(bot, true)}" style="fill:hsl(${h} ${s}% ${l - 5}%);${sk}"/><path d="${pathOf([top[iL], top[iR], bot[iR], bot[iL]], true)}" style="fill:hsl(${h} ${s}% ${l - 4}%);stroke:none"/><path d="${pathOf([top[iL], bot[iL]])}${pathOf([top[iR], bot[iR]])}" style="fill:none;${sk}"/><path d="${pathOf(top, true)}" style="fill:hsl(${h} ${s}% ${Math.min(95, l + 12)}%);${sk}"/>`;
+  }
+  const quad = (p3, cls, style = "") => `<path class="${cls}"${style ? ` style="${style}"` : ""} d="${poly(p3, true)}"/>`;
+
+  // 移動的磚紅虛線＋箭頭（火花、搬運動線）
+  function flow(p3, u, opt = {}) {
+    let s = p3.map(at);
+    const frac = opt.frac ?? 1;
+    if (frac <= 0.02) return "";
+    if (frac < 1) {
+      let tot = 0; const ls = []; for (let i = 1; i < s.length; i++) { const l = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); ls.push(l); tot += l; }
+      let rem = tot * frac; const o = [s[0]];
+      for (let i = 1; i < s.length; i++) { if (rem >= ls[i - 1]) { o.push(s[i]); rem -= ls[i - 1]; } else { const f = rem / (ls[i - 1] || 1); o.push([s[i - 1][0] + (s[i][0] - s[i - 1][0]) * f, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * f]); break; } }
+      s = o;
+    }
+    if (s.length < 2) return "";
+    const d = "M" + s.map((q) => f1(q[0]) + " " + f1(q[1])).join("L");
+    const off = (-(u * (opt.speed ?? 36)) % 16).toFixed(1), w = opt.w ?? 2.6;
+    const B2 = s[s.length - 1], A2 = s[s.length - 2], dx = B2[0] - A2[0], dy = B2[1] - A2[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, as = opt.head ?? 9;
+    const tip = [B2[0] + ux * as * 0.6, B2[1] + uy * as * 0.6], bl = [B2[0] - ux * as * 0.6 - uy * as * 0.55, B2[1] - uy * as * 0.6 + ux * as * 0.55], br = [B2[0] - ux * as * 0.6 + uy * as * 0.55, B2[1] - uy * as * 0.6 - ux * as * 0.55];
+    const cls = opt.blue ? " fl-blue" : "";
+    return `<g class="fl${cls}"${opt.o !== undefined && opt.o < 0.99 ? ` style="opacity:${opt.o.toFixed(2)}"` : ""}><path class="fl-h" d="${d}" style="stroke-width:${w + 2.2};stroke-dashoffset:${off}"/><path class="fl-l" d="${d}" style="stroke-width:${w};stroke-dashoffset:${off}"/>${opt.arrow === false ? "" : `<path class="fl-a" d="M${f1(tip[0])} ${f1(tip[1])}L${f1(bl[0])} ${f1(bl[1])}L${f1(br[0])} ${f1(br[1])}Z"/>`}</g>`;
+  }
+  function mark(p3, ok, a = 1, off = [0, 0], r = 14) {
+    if (a <= 0.02) return "";
+    const c = at(p3), x = c[0] + off[0], y = c[1] + off[1], sc = 0.6 + 0.4 * ease(clamp01(a)), q = r * 0.46;
+    const sym = ok ? `<path class="mk-p" d="M${f1(-q * 1.1)} ${f1(q * 0.05)}L${f1(-q * 0.3)} ${f1(q * 0.85)}L${f1(q * 1.15)} ${f1(-q * 0.8)}"/>` : `<path class="mk-p" d="M${f1(-q)} ${f1(-q)}L${f1(q)} ${f1(q)}M${f1(q)} ${f1(-q)}L${f1(-q)} ${f1(q)}"/>`;
+    return `<g class="mk ${ok ? "mk-ok" : "mk-x"}" transform="translate(${f1(x)} ${f1(y)}) scale(${sc.toFixed(2)})" style="opacity:${Math.min(1, a * 1.5).toFixed(2)}"><circle r="${r}"/>${sym}</g>`;
+  }
+  function note(p3, text, a = 1, off = [0, 0], cls = "") {
+    if (a <= 0.02) return "";
+    const c = at(p3);
+    return `<text class="nt ${cls}" x="${f1(c[0] + off[0])}" y="${f1(c[1] + off[1])}" style="opacity:${a.toFixed(2)}">${text}</text>`;
+  }
+  function disc(c, rx, ry, cls, a = 1, n = 28, wob = 0, u = 0) {
+    if (a <= 0.02) return "";
+    const p = [];
+    for (let i = 0; i < n; i++) { const an = (i / n) * Math.PI * 2, w = 1 + wob * Math.sin(an * 3 + u) * 0.5 + wob * Math.sin(an * 5 - u * 0.7) * 0.3; p.push([c[0] + Math.cos(an) * rx * w, c[1] + Math.sin(an) * ry * w, c[2]]); }
+    return `<path class="${cls}" style="opacity:${a.toFixed(2)}" d="${poly(p, true)}"/>`;
+  }
+
+  // 精細分層火焰：外層磚紅、中層橘、內芯暖白，輕微閃動；細煙絲
+  function flame(p3, sc, u, a, ph0 = 0) {
+    if (a <= 0.03 || sc <= 0.05) return "";
+    const c = at(p3), kk = sc * KK * 0.62;
+    let out = `<g class="fire"${a < 0.99 ? ` style="opacity:${clamp01(a).toFixed(2)}"` : ""}>`;
+    const tongues = [[-0.95, 0.15, 0.66, 1.3], [0.05, 0, 1.0, 0 + ph0], [0.9, 0.2, 0.72, 2.7 + ph0]];
+    for (const [ox, oy, ts, ph] of tongues) {
+      const sway = Math.sin(u * 9 + ph) * 1.5 * ts * kk;
+      const h = (11.5 + 2.4 * Math.sin(u * 13 + ph * 1.4) + 1.2 * Math.sin(u * 23 + ph)) * ts * kk;
+      const w = 3.5 * ts * kk;
+      const bx = c[0] + ox * 4.0 * kk, by = c[1] + oy * 2.4 * kk;
+      const dO = `M${f1(bx - w)} ${f1(by)}Q${f1(bx - w * 1.1 + sway * 0.4)} ${f1(by - h * 0.55)} ${f1(bx + sway)} ${f1(by - h)}Q${f1(bx + w * 1.1 + sway * 0.3)} ${f1(by - h * 0.5)} ${f1(bx + w)} ${f1(by)}Z`;
+      const dM = `M${f1(bx - w * 0.64)} ${f1(by - 0.4)}Q${f1(bx - w * 0.6 + sway * 0.35)} ${f1(by - h * 0.44)} ${f1(bx + sway * 0.75)} ${f1(by - h * 0.72)}Q${f1(bx + w * 0.65 + sway * 0.2)} ${f1(by - h * 0.4)} ${f1(bx + w * 0.64)} ${f1(by - 0.4)}Z`;
+      const dI = `M${f1(bx - w * 0.3)} ${f1(by - 0.7)}Q${f1(bx + sway * 0.2)} ${f1(by - h * 0.32)} ${f1(bx + sway * 0.45)} ${f1(by - h * 0.4)}Q${f1(bx + w * 0.33)} ${f1(by - h * 0.24)} ${f1(bx + w * 0.3)} ${f1(by - 0.7)}Z`;
+      out += `<path class="flame-o" d="${dO}"/><path class="flame-m" d="${dM}"/><path class="flame-i" d="${dI}"/>`;
+    }
+    return out + "</g>";
+  }
+  // 黑煙團（灰色漸層小團，往上飄、變大變淡）
+  function smokePuffs(p3, n, u, a, spread = 4, rise = 26) {
+    if (a <= 0.03) return "";
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (u * 0.32 + i / n) % 1, c = at([p3[0] + Math.sin(i * 2.3 + u * 0.5) * spread, p3[1] + Math.cos(i * 1.7) * spread * 0.6, p3[2] + ph * rise]);
+      const r = (2.6 + ph * 6) * KK * 0.5, op = Math.sin(ph * Math.PI) * 0.5 * a;
+      out += `<circle class="smk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r)}" style="opacity:${op.toFixed(2)}"/>`;
+    }
+    return out;
+  }
+  // 砂輪機火花（細線＋亮點）
+  function sparks(origin, targets, u, a) {
+    if (a <= 0.02) return "";
+    const c = at(origin);
+    let out = `<g style="opacity:${clamp01(a).toFixed(2)}">`;
+    const pulse = 0.85 + 0.25 * Math.sin(u * 26);
+    out += `<circle class="arc-c" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(2.2 * pulse)}"/>`;
+    targets.forEach((tg, idx) => {
+      for (let j = 0; j < 3; j++) {
+        const p = (u * 1.6 + idx * 0.23 + j * 0.33) % 1, pPrev = Math.max(0, p - 0.1);
+        const ptAt = (s) => at([lerp(origin[0], tg[0], s), lerp(origin[1], tg[1], s) + Math.sin(j * 2 + idx) * s * 1.5, lerp(origin[2], tg[2], s) + Math.sin(s * Math.PI) * 3.5]);
+        const A2 = ptAt(pPrev), B2 = ptAt(p), op = Math.sin(p * Math.PI) * 0.95;
+        if (op > 0.08) out += `<path class="spark-tr" style="opacity:${op.toFixed(2)}" d="M${f1(A2[0])} ${f1(A2[1])}L${f1(B2[0])} ${f1(B2[1])}"/><circle class="spark-pt" cx="${f1(B2[0])}" cy="${f1(B2[1])}" r="1.3" style="opacity:${op.toFixed(2)}"/>`;
+      }
+    });
+    return out + "</g>";
+  }
+  // 乾粉滅火器（紅筒＋壓力錶＋噴管）
+  const EXT = [6, 56, 48], DARK = [212, 12, 30];
+  function extinguisher(cx, cy, z0 = 0) {
+    let s = B([cx - 1.9, cy - 1.9, z0], [cx + 1.9, cy + 1.9, z0 + 0.5], DARK);
+    s += cylH([cx, cy], 1.4, z0 + 0.5, z0 + 7.0, EXT);
+    s += cylH([cx, cy], 1.05, z0 + 7.0, z0 + 7.6, EXT);
+    s += cylH([cx, cy], 0.42, z0 + 7.6, z0 + 8.7, DARK);
+    s += tube([cx - 0.3, cy, z0 + 8.5], [cx + 1.1, cy + 0.2, z0 + 9.1], 0.3, "c-dark");
+    s += `<path class="hose" d="${poly([[cx - 0.4, cy + 0.3, z0 + 8.2], [cx - 1.7, cy + 0.8, z0 + 6.2], [cx - 1.6, cy + 1.0, z0 + 3.0]])}" style="stroke-width:${(0.38 * KK).toFixed(2)}"/>`;
+    s += quad([[cx - 1.0, cy + 1.43, z0 + 3.1], [cx + 1.0, cy + 1.43, z0 + 3.1], [cx + 1.0, cy + 1.43, z0 + 5.4], [cx - 1.0, cy + 1.43, z0 + 5.4]], "ext-lbl");
+    return s;
+  }
+  function layer() {
+    const Q = [], O = [];
+    return {
+      put: (key, svg) => { if (svg) Q.push([typeof key === "number" ? key : dep(key), Q.length, svg]); },
+      over: (svg) => { if (svg) O.push(svg); },
+      out: (pre = "") => { Q.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return pre + Q.map((q) => q[2]).join("") + O.join(""); },
+    };
+  }
+  const memo = {};
+  const S = (id, fn) => (memo[id] ??= fn());
+  const stepOf = (ST, u) => { for (let i = 0; i < ST.length; i++) if (u >= ST[i][0] && u < ST[i][1]) return i; return ST.length - 1; };
+
+  // ── 場景常數 ──
+  const LOOP = 56;
+  const ST = [[0, 5], [5, 12.5], [12.5, 20], [20, 27.5], [27.5, 35], [35, 42], [42, 49], [49, LOOP]];
+  const WALLY = -26, FOAM = [-32, 6], FOAMT = 1.4; // PU 噴塗範圍（x）與厚度
+  const PILE0 = [-16, -16], PW = 8, PD = 4.6, NB = 6, BT = 1.3, PAL = 1.4; // 保麗龍堆中心、半寬、半深、板數、板厚、棧板高
+  const WOOD = [-23, 8]; // 模板木料堆中心
+  const GR = [6.2, -13.6, 10.2]; // 砂輪機切點
+  const WK0 = [12.6, -13.6, 0]; // 動火工人站位
+  const STORE = [21, 15]; // 發泡材集中存放區中心
+  const PATH = [[-16, -16], [-16, -9], [-14, -3], [-6, 0], [6, 2], [14, 7], [19, 12], [21, 15]];
+  const EPS = [205, 22, 90], EPSD = [205, 16, 84], PALC = [32, 34, 56], WOODC = [30, 40, 62], WOODE = [26, 34, 50], FOAMC = [44, 46, 76], CONC = [36, 8, 80], SLATE = [212, 14, 44], BLK = [48, 16, 66];
+  const pathPt = (s) => {
+    const L = []; let tot = 0;
+    for (let i = 1; i < PATH.length; i++) { const l = Math.hypot(PATH[i][0] - PATH[i - 1][0], PATH[i][1] - PATH[i - 1][1]); L.push(l); tot += l; }
+    let r = clamp01(s) * tot;
+    for (let i = 1; i < PATH.length; i++) { if (r <= L[i - 1] || i === PATH.length - 1) { const f = Math.min(1, r / L[i - 1]); return [lerp(PATH[i - 1][0], PATH[i][0], f), lerp(PATH[i - 1][1], PATH[i][1], f)]; } r -= L[i - 1]; }
+    return PATH[PATH.length - 1];
+  };
+
+  function state(t) {
+    const u = ((t % LOOP) + LOOP) % LOOP, step = stepOf(ST, u);
+    const st = { u, step, fade: 1 - ramp(u, LOOP - 0.6, 0.6), a: 1, grind: 0, ign: 0, burn: 0, wood: 0, wall: 0, pool: 0, smoke: 0, secs: 0, move: 0, store: 0, blanket: 0, wblank: 0, screen: 0, watch: 0, wk: null, wk2: null, hot0: 0 };
+    if (u < 27.5) {
+      st.a = (u < 5 ? ramp(u, 0, 0.4) : 1) * (1 - ramp(u, 26.9, 0.6));
+      st.hot0 = step === 0 ? win(u, 0.8, 5, 0.4) : 0;
+      st.grind = u >= 5.6 && u < 15.4 ? 1 : 0;
+      st.ign = ramp(u, 8.0, 1.4); // 保麗龍角落起火
+      st.wood = ramp(u, 9.0, 1.4) * 0.45; // 木料角落小火
+      st.burn = u < 12.5 ? 0.06 * ramp(u, 8.2, 2.0) : lerp(0.06, 1, ease(clamp01((u - 12.8) / 5.4)));
+      st.secs = u < 8 ? 0 : u < 12.5 ? Math.round((u - 8) * 2.2) : Math.round(lerp(10, 60, clamp01((u - 12.8) / 5.4)));
+      st.wall = u < 13.5 ? 0 : clamp01((u - 13.5) / 9.5); // 火勢爬上 PU 牆面
+      st.pool = u < 15 ? 0 : clamp01((u - 15) / 7);
+      st.smoke = u < 9 ? 0 : clamp01((u - 9) / 15);
+      // 工人：切割 → 後退 → 彎腰逃離
+      if (u < 15.4) st.wk = { p: WK0, dir: -90, grind: u >= 5 ? 1 : 0 };
+      else if (u < 20.5) { const e = ease(clamp01((u - 15.6) / 3.4)); st.wk = { p: [lerp(WK0[0], 19, e), lerp(WK0[1], -4, e), 0], dir: lerp(-90, 30, Math.min(1, e * 2)), walk: e > 0 && e < 1 ? u * 7 : undefined, back: 1 }; }
+      else { const e = clamp01((u - 20.8) / 5.4); st.wk = { p: [lerp(19, 27, e), lerp(-4, 20, e), 0], dir: 18, walk: e > 0 && e < 1 ? u * 8 : undefined, crouch: 1, o: 1 - ramp(u, 25.6, 0.9) }; }
+    } else {
+      st.a = ramp(u, 27.5, 0.6) * st.fade;
+      st.move = ramp(u, 28.6, 5.4);
+      st.store = ramp(u, 28.0, 0.8);
+      st.blanket = ramp(u, 35.6, 2.4);
+      st.wblank = ramp(u, 38.4, 1.2);
+      st.screen = ramp(u, 39.8, 1.4);
+      st.watch = ramp(u, 42.4, 3.2);
+      st.grind = u >= 45.6 && u < 49 ? 1 : 0;
+      if (u < 34.4) {
+        const s = st.move, c = pathPt(s), c2 = pathPt(Math.min(1, s + 0.04)), c0 = pathPt(Math.max(0, s - 0.04));
+        const dx = c2[0] - c0[0], dy = c2[1] - c0[1], l = Math.hypot(dx, dy) || 1;
+        st.jack = { c, d: [dx / l, dy / l] };
+        st.wk = { p: [c[0] + (dx / l) * 10.5, c[1] + (dy / l) * 10.5, 0], dir: (Math.atan2(dx, dy) * 180) / Math.PI, walk: s > 0.001 && s < 0.999 ? u * 7 : undefined, pull: 1 };
+      } else if (u < 42) {
+        const e = ease(clamp01((u - 34.4) / 1.2));
+        const p = u < 38.2 ? [lerp(24, 4, e), lerp(20, -18, e), 0] : [lerp(4, 6.5, ramp(u, 38.2, 1.2)), lerp(-18, -6, ramp(u, 38.2, 1.2)), 0];
+        st.wk = { p, dir: u < 35.6 ? -150 : u < 38.2 ? 180 : -110, walk: (u < 35.6 || (u > 38.2 && u < 39.4)) ? u * 7 : undefined, hang: u >= 35.6 && u < 38.2 ? 1 : 0, push: u >= 39.4 ? 1 : 0 };
+        if (u > 40.8) st.wk = { p: [lerp(6.5, WK0[0], ramp(u, 40.8, 1.0)), lerp(-6, WK0[1], ramp(u, 40.8, 1.0)), 0], dir: lerp(-110, -90, ramp(u, 40.8, 1.0)), walk: u < 41.8 ? u * 7 : undefined };
+      } else st.wk = { p: WK0, dir: -90, grind: 1 };
+      if (u >= 42) {
+        const e = st.watch;
+        st.wk2 = { p: [lerp(27, -3, e), lerp(21, -1, e), 0], dir: e < 1 ? -120 : 150, walk: e > 0 && e < 1 ? u * 7 : undefined, o: ramp(u, 42.2, 0.6) * st.fade, ext: e >= 1 };
+      }
+    }
+    return st;
+  }
+
+  // 保麗龍堆：棧板＋6 片保麗龍板；burn = 已燒熔比例（由 +x 端開始）
+  function epsPile(c, burn, hot, o = 1) {
+    const [cx, cy] = c, x0 = cx - PW, x1 = cx + PW, y0 = cy - PD, y1 = cy + PD;
+    let s = B([x0 + 0.4, y0 + 0.4, 0], [x1 - 0.4, y1 - 0.4, 0.35], PALC);
+    for (const yy of [y0 + 0.6, cy - 0.4, y1 - 1.4]) s += B([x0 + 0.4, yy, 0.35], [x1 - 0.4, yy + 0.8, 0.95], PALC);
+    s += B([x0, y0, 0.95], [x1, y1, PAL], PALC);
+    const xr = lerp(x1, x0, burn);
+    const sag = 1 - 0.18 * burn;
+    for (let i = 0; i < NB; i++) {
+      const jx = [0.3, -0.2, 0.15, -0.3, 0.2, 0][i], jy = [-0.2, 0.25, -0.1, 0.2, -0.25, 0.1][i];
+      const z0 = PAL + i * BT * sag, z1 = z0 + BT * sag - 0.05;
+      const xa = x0 + jx, xb = Math.min(x1 + jx, xr - (NB - 1 - i) * 0.6 * burn * 4);
+      if (xb - xa < 0.4) continue;
+      s += B([xa, y0 + jy, z0], [xb, y1 + jy, z1], i % 2 ? EPSD : EPS, { hot, edge: 26 });
+    }
+    return G(s, o);
+  }
+  function woodPile(c, o = 1) {
+    const [cx, cy] = c;
+    let s = "";
+    for (const yy of [-3.2, 0, 3.2]) s += B([cx - 6.5, cy + yy - 0.5, 0], [cx + 6.5, cy + yy + 0.5, 0.8], WOODE);
+    for (let i = 0; i < 4; i++) s += B([cx - 6.0 + (i % 2) * 0.3, cy - 4.0, 0.8 + i * 0.7], [cx + 6.0 + (i % 2) * 0.3, cy + 4.0, 1.45 + i * 0.7], WOODC, { edge: 24 });
+    for (const yy of [-2.6, 0, 2.6]) s += B([cx - 6.2, cy + yy - 0.45, 3.6], [cx + 6.2, cy + yy + 0.45, 4.5], WOODE);
+    return G(s, o);
+  }
+  const fireBlanketWall = (e) => {
+    if (e <= 0.01) return "";
+    const x0 = -18, x1 = 6, zt = 27.6, zb = lerp(zt, 0.4, e), y = WALLY + FOAMT + 0.25;
+    let s = quad([[x0, y, zb], [x1, y, zb], [x1, y, zt], [x0, y, zt]], "blk");
+    let g = "";
+    for (let x = x0 + 4; x < x1; x += 4) g += `M${at([x, y, zb])[0].toFixed(1)} ${at([x, y, zb])[1].toFixed(1)}L${at([x, y, zt])[0].toFixed(1)} ${at([x, y, zt])[1].toFixed(1)}`;
+    for (let z = zt - 4; z > zb; z -= 4) g += `M${at([x0, y, z])[0].toFixed(1)} ${at([x0, y, z])[1].toFixed(1)}L${at([x1, y, z])[0].toFixed(1)} ${at([x1, y, z])[1].toFixed(1)}`;
+    s += `<path class="blk-g" d="${g}"/>` + tube([x0 - 0.5, y + 0.2, zt + 0.3], [x1 + 0.5, y + 0.2, zt + 0.3], 0.5, "c-st");
+    return s;
+  };
+  const woodBlanket = (e) => (e <= 0.01 ? "" : dropIn(B([WOOD[0] - 7, WOOD[1] - 4.6, 0], [WOOD[0] + 7, WOOD[1] + 4.6, 4.9], BLK, { edge: 28 }) + `<path class="blk-g" d="${poly([[WOOD[0] - 3.5, WOOD[1] - 4.6, 4.9], [WOOD[0] - 3.5, WOOD[1] + 4.6, 4.9]])}${poly([[WOOD[0] + 3.5, WOOD[1] - 4.6, 4.9], [WOOD[0] + 3.5, WOOD[1] + 4.6, 4.9]])}${poly([[WOOD[0] - 7, WOOD[1] + 4.6, 2.5], [WOOD[0] + 7, WOOD[1] + 4.6, 2.5]])}"/>`, e, 8));
+  function screen(e) {
+    if (e <= 0.01) return "";
+    const x = 1.2, ya = lerp(-4, -21, 1) , yb = -7, sh = lerp(12, 0, e); // 由前方推入
+    const Y = (y) => y + sh;
+    let s = "";
+    s += B([x - 1.4, Y(ya) - 0.6, 0], [x + 1.4, Y(ya) + 0.6, 0.5], SLATE) + B([x - 1.4, Y(yb) - 0.6, 0], [x + 1.4, Y(yb) + 0.6, 0.5], SLATE);
+    s += tube([x, Y(ya), 0.5], [x, Y(ya), 16], 0.5, "c-st") + tube([x, Y(yb), 0.5], [x, Y(yb), 16], 0.5, "c-st");
+    s += quad([[x, Y(ya), 1.6], [x, Y(yb), 1.6], [x, Y(yb), 15.6], [x, Y(ya), 15.6]], "shield");
+    s += tube([x, Y(ya), 16], [x, Y(yb), 16], 0.45, "c-st");
+    return s;
+  }
+
+  function draw(st) {
+    const u = st.u, Ly = layer();
+    // 地坪、後牆、上層樓板剖切帶
+    let base = S("floor", () => {
+      let s = `<path class="iso-halo" d="${haloOf({ x: -34, y: -29, w: 64, d: 53, r: 2 }, -3, 5, P)}"/>` + solidSvg(slabOf({ x: -34, y: -29, w: 64, d: 53, r: 1 }, -3, 3, P, 4, 0.5), { tone: "mid", className: "m-ground" });
+      let g = "";
+      for (let x = -26; x < 30; x += 8) g += poly([[x, -26, 0.02], [x, 24, 0.02]]);
+      for (let y = -18; y < 24; y += 8) g += poly([[-34, y, 0.02], [30, y, 0.02]]);
+      s += `<path class="fgrid" d="${g}"/>`;
+      s += B([-34, -29, 0], [30, WALLY, 30], CONC);
+      s += B([-34, -29, 30], [30, -14, 33], CONC, { o: 0.55, so: 0.7 });
+      return s;
+    });
+    // PU 噴塗發泡層（後牆內面）
+    const foamHot = st.hot0 > 0.05;
+    base += G(S("foam" + (foamHot ? "h" : ""), () => {
+      let s = B([FOAM[0], WALLY, 0], [FOAM[1], WALLY + FOAMT, 28.4], foamHot ? [8, 46, 70] : FOAMC, { edge: 28 });
+      let g = "";
+      for (let x = FOAM[0] + 1.5; x < FOAM[1] - 1; x += 3.1) for (let z = 1.8; z < 27.6; z += 2.7) { const q = at([x + ((z * 7) % 3) * 0.5, WALLY + FOAMT + 0.02, z]); g += `M${f1(q[0] - 2.2)} ${f1(q[1] + 0.6)}q2.2 -2.4 4.4 0`; }
+      return s + `<path class="foam-tx" d="${g}"/>`;
+    }), 1);
+    // PU 牆面燒焦與延燒
+    if (st.wall > 0 && st.a > 0.02) {
+      const zw = lerp(4, 28, ease(st.wall)), xa = lerp(-18, -30, st.wall), xb = lerp(-12, 4, st.wall), y = WALLY + FOAMT + 0.05;
+      base += G(quad([[xa, y, 0.2], [xb, y, 0.2], [xb, y, zw * 0.9], [lerp(xa, xb, 0.5), y, zw], [xa, y, zw * 0.85]], "char"), st.a);
+    }
+    if (st.smoke > 0 && st.a > 0.02) {
+      const zs = lerp(30, 13, ease(st.smoke));
+      base += G(B([-34, WALLY, zs], [30, -14, 30], [212, 8, 40], { o: 0.38, so: 0.25 }), st.a * Math.min(1, st.smoke * 2));
+    }
+    // 發泡材集中存放區（地面標線）
+    if (st.store > 0.01) base += G(quad([[STORE[0] - 9.5, STORE[1] - 6, 0.05], [STORE[0] + 9, STORE[1] - 6, 0.05], [STORE[0] + 9, STORE[1] + 7, 0.05], [STORE[0] - 9.5, STORE[1] + 7, 0.05]], "zone ok"), st.store * st.a);
+    // 動火管制範圍（示意）
+    if (st.u >= 27.5 && st.a > 0.02) base += G(disc([GR[0], GR[1], 0.06], 20, 20, "zone ok", 1, 40), win(u, 28.0, 35, 0.5) * st.a + (st.step === 7 ? st.fade : 0));
+    // 熔融流淌火（地面）
+    if (st.pool > 0 && st.a > 0.02) base += G(disc([PILE0[0] + 3, PILE0[1] + 5, 0.08], 5 + 8 * st.pool, 4 + 6 * st.pool, "pool", 1, 30, 0.35, 1.3), st.a);
+    // ── 實體（依深度排序）──
+    const pileC = st.jack ? st.jack.c : st.u >= 34.4 ? STORE : PILE0;
+    Ly.put([pileC[0], pileC[1], 3], epsPile(pileC, st.u < 27.5 ? st.burn : 0, st.hot0 > 0.05, st.a));
+    if (st.jack) {
+      const { c, d } = st.jack, fx = [c[0] + d[0] * 8, c[1] + d[1] * 8];
+      Ly.put([fx[0], fx[1], 1], G(tube([fx[0], fx[1], 1.0], [fx[0] + d[0] * 3.5, fx[1] + d[1] * 3.5, 9.2], 0.45, "c-dark") + tube([fx[0] - d[1] * 1.6, fx[1] + d[0] * 1.6, 0.6], [fx[0] + d[1] * 1.6, fx[1] - d[0] * 1.6, 0.6], 0.6, "c-hot"), st.a));
+    }
+    Ly.put([WOOD[0], WOOD[1], 2], woodPile(WOOD, st.a));
+    if (st.wblank > 0.01) Ly.put([WOOD[0], WOOD[1], 2.5], G(woodBlanket(st.wblank), st.a));
+    // 鋼製工作架＋待切角鋼
+    Ly.put([GR[0] - 1, GR[1], 4], G(S("horse", () => {
+      let s = "";
+      for (const [x, y] of [[1.2, -16.0], [9.6, -16.0], [1.2, -11.2], [9.6, -11.2]]) s += tube([x, y, 0], [x, y, 9], 0.55, "c-st");
+      s += B([0.6, -16.6, 9], [10.2, -10.6, 9.6], SLATE) + B([-3.0, -14.4, 9.6], [14.0, -12.8, 10.0], [210, 10, 62]) + B([-3.0, -14.4, 10.0], [14.0, -14.0, 11.0], [210, 10, 58]);
+      return s;
+    }), st.a));
+    // 擋火屏
+    if (st.screen > 0.01) Ly.put([1.2, -14, 6], G(screen(st.screen), st.a));
+    // 牆面防火毯
+    if (st.blanket > 0.01) base += G(fireBlanketWall(st.blanket), st.a);
+    // 滅火器（監火人放在腳邊）
+    if (st.wk2 && st.wk2.ext) Ly.put([-6, 1.6, 2], G(extinguisher(-6.2, 1.6, 0), st.wk2.o));
+    // 工人們
+    const W = st.wk;
+    if (W) {
+      const opt = { dir: W.dir, walk: W.walk };
+      if (W.grind) Object.assign(opt, { armL: [72, 14], armR: [66, -6], pitch: 10 });
+      if (W.crouch) Object.assign(opt, { pitch: 28, kneeL: 30, kneeR: 30, armL: [40, 20], armR: [110, 10], hot: true });
+      if (W.back) Object.assign(opt, { armL: [70, 30], armR: [70, 30], hot: true });
+      if (W.pull) Object.assign(opt, { armL: [-40, 8], armR: [-40, 8], pitch: 8 });
+      if (W.hang) Object.assign(opt, { armL: [165, 10], armR: [165, 10] });
+      if (W.push) Object.assign(opt, { armL: [80, 10], armR: [80, 10], pitch: 10 });
+      const w = worker(W.p, opt);
+      let sv = w.svg;
+      if (W.grind) {
+        const g = GR, a = at([g[0] + 1.6, g[1], g[2] + 0.6]), b = at([g[0] + 4.4, g[1] + 0.2, g[2] + 1.6]);
+        sv += `<path class="tool-o" d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" style="stroke-width:${(1.5 * KK).toFixed(2)}"/><path class="tool" d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" style="stroke-width:${(1.1 * KK).toFixed(2)}"/>` + disc([g[0] + 1.2, g[1], g[2] + 0.4], 1.3, 1.3, "gdisc" + (st.grind ? " on" : ""), 1, 16);
+      }
+      Ly.put(W.p[1] > -10 ? w.key : w.key, G(sv, st.a * (W.o ?? 1)));
+    }
+    const W2 = st.wk2;
+    if (W2 && W2.o > 0.02) {
+      const w = worker(W2.p, { dir: W2.dir, walk: W2.walk, vest: "lime", armR: W2.ext ? [30, 10] : [10, 10] });
+      let sv = w.svg;
+      if (!W2.ext) sv = G(extinguisher(w.handR[0] + 0.6, w.handR[1], Math.max(0, w.handR[2] - 8.6)), 1) + sv;
+      Ly.put(w.key, G(sv, W2.o));
+    }
+    let s = Ly.out(base);
+
+    // ── 疊加層：火焰、煙、火花、✕／✓、註記 ──
+    const O = [];
+    if (st.u < 27.5 && st.a > 0.02) {
+      // 火花
+      if (st.grind) {
+        if (st.u < 15.4) {
+          O.push(sparks(GR, [[PILE0[0] + PW + 0.4, PILE0[1] - 1, 5.5], [PILE0[0] + PW + 0.4, PILE0[1] + 2, 3.5], [WOOD[0] + 6.4, WOOD[1] - 3.5, 3.8]], u, 1));
+          O.push(flow([GR, [0, -14.6, 9.6], [PILE0[0] + PW + 0.6, PILE0[1] - 0.8, 6]], u, { o: win(u, 5.8, 15.2, 0.4) }));
+          O.push(flow([[GR[0] - 0.5, GR[1] + 0.6, GR[2]], [-4, 0, 7], [WOOD[0] + 6.6, WOOD[1] - 3.6, 4.2]], u, { o: win(u, 5.8, 15.2, 0.4) * 0.9 }));
+        }
+      }
+      // 保麗龍堆火焰：起火點 → 延燒全堆
+      const x1 = PILE0[0] + PW, xr = lerp(x1, PILE0[0] - PW, st.burn), top = PAL + NB * BT * (1 - 0.18 * st.burn);
+      if (st.ign > 0.02) {
+        // 火線（延燒前緣）在 xr：兩簇較大火焰；已燒過的殘渣上留小火
+        const fx = Math.min(x1 - 1.2, xr + 1.2), big = 0.5 + 0.32 * Math.min(1, st.burn * 2);
+        O.push(smokePuffs([lerp(xr, x1, 0.5), PILE0[1], top + 4], 6, u, st.a * Math.min(1, 0.3 + st.burn), 3 + 4 * st.burn, 20));
+        O.push(flame([fx, PILE0[1] - 2.0, top], big * 0.85, u, st.ign * st.a, 0));
+        O.push(flame([fx, PILE0[1] + 2.4, top], big, u + 1.7, st.ign * st.a, 1));
+        if (st.burn > 0.25) O.push(flame([lerp(fx, x1, 0.55), PILE0[1] + 1.2, 2.4], 0.42, u + 2.9, st.a * clamp01((st.burn - 0.25) * 4), 2));
+        if (st.burn > 0.6) O.push(flame([lerp(fx, x1, 0.25), PILE0[1] - 1.5, 3.0], 0.36, u + 4.1, st.a * clamp01((st.burn - 0.6) * 4), 0));
+        // 延燒方向（磚紅移動虛線，沿板堆頂面由起火端往另一端）
+        if (st.step === 2 && st.burn < 0.98) O.push(flow([[x1 + 0.5, PILE0[1] + PD + 0.6, top + 0.4], [Math.max(PILE0[0] - PW + 0.5, xr - 4), PILE0[1] + PD + 0.6, top + 0.4]], u, { o: win(u, 12.8, 19, 0.3), head: 10 }));
+      }
+      // 木料：僅角落小火
+      if (st.wood > 0.02) O.push(flame([WOOD[0] + 5.6, WOOD[1] - 3.2, 4.3], 0.42, u + 3.3, st.wood * 2 * st.a, 2));
+      // 牆面火焰
+      if (st.wall > 0.02) {
+        const zw = lerp(4, 28, ease(st.wall)), xa = lerp(-18, -30, st.wall), xb = lerp(-12, 4, st.wall);
+        for (let i = 0; i < 3; i++) { const x = lerp(xa + 3, xb - 3, i / 2), z = (i === 1 ? zw : zw * 0.86) - 2.5; O.push(flame([x, WALLY + FOAMT + 0.6, Math.max(2, z)], 0.5 + 0.18 * st.wall, u + i * 1.1, st.a * Math.min(1, st.wall * 3), i)); }
+        if (st.step === 3) O.push(flow([[-10, WALLY + FOAMT + 0.8, 6], [-10, WALLY + FOAMT + 0.8, Math.max(8, zw - 2)]], u, { o: win(u, 20.2, 27.4, 0.3) }));
+      }
+      // 流淌火的小火
+      if (st.pool > 0.1) for (let i = 0; i < 3; i++) { const an = i * 2.1 + 0.5; O.push(flame([PILE0[0] + 3 + Math.cos(an) * (4 + 6 * st.pool), PILE0[1] + 5 + Math.sin(an) * (3 + 4.5 * st.pool), 0.2], 0.38, u + i * 1.7, st.a * clamp01(st.pool * 2), i)); }
+    }
+    // 正確做法：火花被擋火屏擋下
+    if (st.u >= 42 && st.grind) {
+      O.push(sparks(GR, [[2.2, -15.6, 6], [2.2, -12.2, 4], [2.4, -14, 8]], u, st.fade));
+      O.push(flow([GR, [2.4, -14.4, 9.4], [2.4, -14.4, 1.2]], u, { o: win(u, 45.7, 49, 0.3) * st.fade }));
+    }
+    // 搬運動線（深藍）
+    if (st.step === 4) O.push(flow(PATH.map((q) => [q[0], q[1], 0.2]), u, { blue: true, o: win(u, 27.9, 35, 0.4), w: 2.4 }));
+
+    // ── 註記與 ✕ ✓ ──
+    const pileTop = at([PILE0[0], PILE0[1], 10]);
+    if (st.step === 0) {
+      const a = win(u, 0.8, 5, 0.4);
+      O.push(note([PILE0[0] - PW, PILE0[1] + PD, 0], "保麗龍板（EPS）", a, [-20, 30], "red"));
+      O.push(note([FOAM[0] + 6, WALLY, 24], "PU 噴塗發泡（保溫層）", a, [-8, -4], "red"));
+      O.push(note([WOOD[0], WOOD[1] + 4, 0], "模板木料", a, [-30, 22]));
+    }
+    if (st.step === 1) {
+      O.push(note(GR, "砂輪機切割・火花四濺", win(u, 5.8, 9.2, 0.3), [-170, 66], "red"));
+      O.push(mark([PILE0[0] + PW, PILE0[1], 9], false, win(u, 9.6, 12.5, 0.3), [-58, -46], 16));
+      O.push(note([-4, 6, 0], "火星落上保麗龍・一點就著", win(u, 9.6, 12.5, 0.3), [-40, 30], "red"));
+    }
+    if (st.step === 2) {
+      const a = win(u, 12.7, 20, 0.3);
+      O.push(note([2, 12, 0], `起火後 ${st.secs} 秒（示意）`, a, [-10, 0], "red big"));
+      O.push(note([2, 12, 0], "保麗龍：整堆延燒", a * ramp(u, 14.6, 0.5), [-10, 22], "red"));
+      O.push(note([2, 12, 0], "木料：仍只燒角落", a * ramp(u, 15.6, 0.5), [-10, 42]));
+      O.push(mark([2, 12, 0], false, win(u, 17.4, 20, 0.3), [-36, -6], 17));
+    }
+    if (st.step === 3) {
+      const a = win(u, 20.2, 27.5, 0.3);
+      O.push(note([-34, WALLY, 30], "濃黑煙層下降・有毒氣體", a * ramp(u, 20.4, 0.4), [8, -12], "red"));
+      O.push(note([PILE0[0] + 3, PILE0[1] + 9, 0], "熔融滴落・流淌火擴大", a * ramp(u, 21.4, 0.4), [-40, 34], "red"));
+      if (st.wk && st.wk.crouch) O.push(mark([st.wk.p[0], st.wk.p[1], 14], false, win(u, 22.8, 27.4, 0.3) * (st.wk.o ?? 1), [52, 12], 17));
+      const zs = lerp(30, 13, ease(st.smoke));
+      O.push(G(`<path class="dim" d="${poly([[29.5, -14, 30], [29.5, -14, zs]])}"/>`, a));
+    }
+    if (st.step === 4) {
+      O.push(mark([STORE[0], STORE[1], 10], true, ramp(u, 34.0, 0.4) * win(u, 27.6, 35, 0.3), [36, -26], 13));
+      O.push(note([GR[0] + 20, GR[1], 0], "動火範圍（示意）", win(u, 28.4, 35, 0.4), [8, 6]));
+    }
+    if (st.step === 5) {
+      O.push(mark([-6, WALLY, 26], true, ramp(u, 37.8, 0.4) * win(u, 35, 42, 0.3), [-30, -34], 12));
+      O.push(note([-6, WALLY, 26], "PU 牆面掛防火毯", win(u, 36.4, 42, 0.3), [-10, -30]));
+      O.push(note([WOOD[0], WOOD[1] + 4.6, 0], "木料覆蓋防火毯", win(u, 39.2, 42, 0.3), [-56, 26]));
+      O.push(note([1.2, -7, 16], "擋火屏", win(u, 40.8, 42, 0.2), [12, -10]));
+    }
+    if (st.step === 6) {
+      O.push(mark([2.4, -14, 16], true, ramp(u, 46.4, 0.4) * win(u, 42, 49, 0.3), [-4, -30], 13));
+      O.push(note([2.4, -14, 16], "火花擋在屏內", ramp(u, 46.4, 0.4) * win(u, 42, 49, 0.3), [16, -26]));
+      O.push(note([-12, 12, 0], "完工後留守巡檢", ramp(u, 46.6, 0.4) * win(u, 42, 49, 0.3), [-40, 10]));
+    }
+    if (st.step === 7) {
+      const c = [ramp(u, 49.4, 0.4), ramp(u, 50.4, 0.4), ramp(u, 51.4, 0.4), ramp(u, 52.4, 0.4)].map((v) => v * st.fade);
+      O.push(mark([STORE[0] + 9, STORE[1], 6], true, c[0], [16, 0], 11) + note([STORE[0] + 9, STORE[1], 6], "發泡材遠離動火點", c[0], [32, 5]));
+      O.push(mark([-14, WALLY, 26], true, c[1], [-10, -22], 11) + note([-14, WALLY, 26], "搬不走的就覆蓋", c[1], [8, -18]));
+      O.push(mark([24, -12, 0], true, c[2], [0, -8], 11) + note([24, -12, 0], "擋火屏擋住火花", c[2], [16, -3]));
+      O.push(mark([-10, 12, 0], true, c[3], [0, 0], 11) + note([-10, 12, 0], "滅火器・監火人在場", c[3], [-26, 26]));
+    }
+    return s + O.join("");
+  }
+  function textOf(st) {
+    const u = st.u;
+    return [
+      "危害：保麗龍與 PU 發泡遇火星即燃、延燒極快、濃煙有毒",
+      u < 9.6 ? "✕ 保麗龍旁直接用砂輪機切割，火花四濺" : "✕ 火星落在保麗龍上，一點就著",
+      `✕ 起火後 ${st.secs} 秒（示意）：保麗龍整堆延燒，木料只燒角落`,
+      u < 22.5 ? "✕ 熔融滴落成流淌火，火勢爬上 PU 牆面" : "✕ 濃黑煙層快速下降，人員來不及逃生",
+      u < 34.4 ? "✓ 動火前：用油壓板車把保麗龍搬出動火範圍" : "✓ 發泡材集中存放在動火範圍外",
+      u < 38.4 ? "✓ 搬不走的 PU 牆面：掛上防火毯" : u < 39.8 ? "✓ 木料覆蓋防火毯" : "✓ 架設擋火屏，擋住火花飛濺方向",
+      u < 45.6 ? "✓ 監火人帶滅火器到場，才開始動火" : "✓ 火花擋在屏內；完工後留守巡檢悶燒",
+      "檢查：發泡材遠離・搬不走就覆蓋・擋火屏・滅火器與監火人",
+    ][st.step];
+  }
+  return { LOOP, ST, state, draw, textOf };
+}
+const SC = makeScene(P, makeWorker);
+const LOOP = SC.LOOP;
+const stage = document.querySelector(".iso-stage");
+const svg = stage.querySelector("svg");
+const narrow = matchMedia("(max-width:560px)");
+const VD = [[55.5,145.9,543.2,607.1],[55.5,145.9,543.2,607.1],[55.5,145.9,543.2,607.1],[26.3,69.6,651.8,728.5],[50.7,117.5,626,699.6],[50.7,117.5,626,699.6],[50.7,117.5,626,699.6],[50.7,117.5,626,699.6]], VM = [[87.5,243.4,501.7,501.7],[87.5,243.4,501.7,501.7],[87.5,243.4,501.7,501.7],[59.7,184.6,612,612],[87.5,230.1,578.1,578.1],[87.5,230.1,578.1,578.1],[87.5,230.1,578.1,578.1],[87.5,230.1,578.1,578.1]];
+let vbNow = "";
+function fitView(st) {
+  let vb = narrow.matches ? "19 138 655 655" : "0 0 680 760";
+  if (st) {
+    const V = narrow.matches ? VM : VD, ST = SC.ST, i = st.step, sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+    let a = V[Math.max(0, i - 1)], b = V[i], k = i > 0 ? sm((st.u - ST[i][0]) / 0.9) : 1;
+    if (i === ST.length - 1 && st.u > LOOP - 0.7) { a = V[i]; b = V[0]; k = sm((st.u - (LOOP - 0.7)) / 0.7); }
+    vb = a.map((v, j) => (v + (b[j] - v) * k).toFixed(1)).join(" ");
+    svg.style.setProperty("--z", (((narrow.matches ? 655 : 680) / (a[2] + (b[2] - a[2]) * k))).toFixed(3));
+  }
+  if (vb !== vbNow) { vbNow = vb; svg.setAttribute("viewBox", vb); return true; }
+  return false;
+}
+fitView(null); narrow.addEventListener("change", () => draw());
+const G = svg.querySelector('[data-part="sc"]');
+const readout = document.querySelector("[data-readout]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let t = 0, last = 0, frame = 0, visible = false, playing = !still.matches, idle = 0;
+function draw() {
+  const st = SC.state(t);
+  G.innerHTML = SC.draw(st);
+  const moved = fitView(st);
+  const vbb = svg.viewBox.baseVal;
+  G.querySelectorAll("text.nt").forEach((el) => { const b = el.getBBox(); let dx = 0; if (b.x < vbb.x + 4) dx = vbb.x + 4 - b.x; else if (b.x + b.width > vbb.x + vbb.width - 4) dx = vbb.x + vbb.width - 4 - (b.x + b.width); if (dx) el.setAttribute("x", (+el.getAttribute("x") + dx).toFixed(1)); });
+  if (window.ctaStep) ctaStep(st.step);
+  if (window.ctaLabels) { if (moved) ctaLabels(-9, 0); ctaLabels(st.step, 0); }
+  const text = SC.textOf(st);
+  if (readout.textContent !== text) readout.textContent = text;
+  stage.setAttribute("aria-valuetext", text);
+  stage.setAttribute("aria-valuenow", st.u.toFixed(1));
+}
+function tick(now) {
+  const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60;
+  last = now;
+  if (playing) t = (t + dt) % LOOP;
+  draw();
+  frame = visible && playing ? requestAnimationFrame(tick) : 0;
+}
+const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
+const scrub = (to) => { playing = false; t = ((to % LOOP) + LOOP) % LOOP; draw(); clearTimeout(idle); idle = setTimeout(() => { playing = !still.matches; run(); }, 3000); };
+new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "120px 0px" }).observe(stage);
+stage.addEventListener("pointermove", (event) => {
+  const b = svg.getBoundingClientRect();
+  scrub(Math.max(0, Math.min(1, ((event.clientX - b.left) / b.width - 0.06) / 0.88)) * LOOP * 0.97);
+});
+stage.addEventListener("keydown", (event) => {
+  if (event.key === " ") { event.preventDefault(); playing = !playing; clearTimeout(idle); run(); return; }
+  let to = null;
+  if (event.key === "ArrowRight") to = t + 0.25;
+  if (event.key === "ArrowLeft") to = t - 0.25;
+  if (event.key === "Home") to = 0;
+  if (event.key === "End") to = LOOP - 1;
+  if (to === null) return;
+  event.preventDefault();
+  scrub(to);
+});
+if (still.matches) t = 46.8;
+const q0 = new URLSearchParams(location.search).get("t");
+if (q0 !== null) { t = +q0; playing = false; }
+draw(); run();
+</script></body></html>

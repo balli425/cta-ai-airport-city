@@ -203,6 +203,8 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .iso .net-g{fill:none;stroke:hsl(150 26% 26%);stroke-width:.7;stroke-opacity:.85}
 .iso .net-e{fill:none;stroke:hsl(150 28% 22%);stroke-width:1.5}
 .iso .net.hot .net-e{stroke:hsl(6 58% 44%);stroke-width:2.6}.iso .net.hot .net-g{stroke:hsl(6 44% 42%)}
+.iso .nt-pill rect{fill:#fff;fill-opacity:.94;stroke:#174e75;stroke-width:1.1}
+.iso .nt-pill text{font:700 12px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:#174e75}
 
 
 @media (max-width:560px){.iso-stage{padding-top:78px}.iso-plate-corner[data-corner="readout"]{white-space:normal;max-width:100%;left:0;text-align:right;line-height:1.35}.iso-plate-corner[data-corner="hint"]{display:none}.iso .nt{font-size:calc(19px / var(--z,1))}}
@@ -1065,6 +1067,11 @@ function makeScene(P, makeWorker) {
     const c = at(p3);
     return `<text class="nt ${cls}" x="${f1(c[0] + off[0])}" y="${f1(c[1] + off[1])}" style="opacity:${a.toFixed(2)}">${text}</text>`;
   }
+  function pillNote(p3, text, a = 1, off = [0, 0], cls = "") {
+    if (a <= 0.02) return "";
+    const c = at(p3), x = c[0] + off[0], y = c[1] + off[1], w = text.length * 12.2 + 14, h = 21;
+    return `<g class="nt-pill ${cls}" style="opacity:${a.toFixed(2)}"><rect x="${f1(x - 7)}" y="${f1(y - 14.5)}" width="${f1(w)}" height="${h}" rx="4"/><text x="${f1(x)}" y="${f1(y)}">${text}</text></g>`;
+  }
   // 細尺寸線（深藍），兩端短橫
   function dim(a3, b3, a = 1) {
     if (a <= 0.02) return "";
@@ -1227,12 +1234,12 @@ function makeScene(P, makeWorker) {
     }
     if (st.step === 3) { const a = win(u, 18.4, 21, 0.3); s += note(RT([45.4, 19, 1]), "踏板寬 30 cm 以上（示意）・架在桁條上", a, [-30, 120]); }
     if (st.step === 6) {
-      const c = [ramp(u, 33.5, 0.4), ramp(u, 34.5, 0.4), ramp(u, 35.5, 0.4)].map((v) => v * st.fade);
+      const c = [ramp(u, 33.3, 0.35), ramp(u, 33.9, 0.35), ramp(u, 34.5, 0.35)].map((v) => v * st.fade);
       const sup = worker([18, 50, 0], { s: WS, dir: 200, armR: [110 + Math.sin(u * 3) * 12, 20], vest: "lime" });
       s += G(sup.svg, c[0]);
       s += mark([18, 50, 20], true, c[0], [-44, 24], 11) + note([18, 50, 0], "屋頂作業主管在場指揮", c[0], [-60, 30]);
       s += mark(RT([56, 6, 0]), true, c[1], [0, -30], 11) + note(RT([56, 6, 0]), "強風・大雨停止作業", c[1], [-56, -48]);
-      s += mark(RT([39, 19, 1]), true, c[2], [10, 34], 11) + note(RT([39, 19, 1]), "踏板固定・不超載", c[2], [26, 38]);
+      s += mark(RT([39, 19, 1]), true, c[2], [18, 42], 11) + pillNote(RT([39, 19, 1]), "踏板固定・不超載", c[2], [36, 46]);
     }
     return s;
   }

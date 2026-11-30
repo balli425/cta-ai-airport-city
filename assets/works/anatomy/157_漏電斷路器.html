@@ -1201,7 +1201,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 1) {
       Ly.over(flow(L_ALL, u, { o: a, w: 2.4 }) + flow(N_ALL, u, { o: a * 0.9, w: 2.4 }) + zap([22.6, 1.2, 3.6], a, 8, u));
       if (st.leak > 0 && LK && st.wk.fall < 0.4) Ly.over(flow(LK, u, { o: a, w: 3 }) + zap(hand, a, 10, u));
-      if (st.leak > 0) Ly.over(note([0, 8, -7], "漏電流經人體 → 大地 → 回到電源接地", a, [-110, -8], "red") + note([10.5, 0, 34], "電流太小，一般斷路器不跳", a * ramp(u, 8.2, 0.4), [14, -6], "red"));
+      if (st.leak > 0) Ly.over(note([0, 8, -7], "漏電流經人體 → 大地 → 回到電源接地", a, [-110, 56], "red") + note([10.5, 0, 34], "電流太小，一般斷路器不跳", a * ramp(u, 8.2, 0.4), [14, -6], "red"));
       if (st.wk.fall > 0) Ly.over(mark([38, 0, 14], false, st.wk.fall * a, [10, -30], 17));
     }
     if (st.step === 2 || st.step === 3 || st.step === 5) {
@@ -1229,7 +1229,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 6) {
       const c = [ramp(u, 40.7, 0.4), ramp(u, 41.8, 0.4), ramp(u, 42.9, 0.4), ramp(u, 44, 0.4)].map((v) => v * st.fade);
       Ly.over(flow(L_ALL, u, { o: a * 0.9, w: 2.4 }) + flow(N_ALL, u, { o: a * 0.9, w: 2.4 }));
-      Ly.over(mark([10.5, 0, 34], true, c[0], [22, -8], 11) + note([10.5, 0, 34], "分路裝設・高感度高速型", c[0], [38, -10]) + note([10.5, 0, 34], "（示意 30 mA／0.1 秒）", c[0], [38, 8]));
+      Ly.over(mark([10.5, 0, 34], true, c[0], [22, -8], 11) + note([10.5, 0, 34], "分路裝設・高感度高速型", c[0], [38, -12]) + note([10.5, 0, 34], "（示意 30 mA／0.1 秒）", c[0], [38, 16]));
       Ly.over(mark([10.5, 0, 20], true, c[1], [22, 6], 11) + note([10.5, 0, 20], "每月按測試鈕並記錄", c[1], [38, 10]));
       Ly.over(mark([29.5, 0, 6], true, c[2], [24, -6], 11) + note([29.5, 0, 6], "外殼另須接地", c[2], [40, -2]));
       Ly.over(note([0, 8, -7], "跳脫後先查原因，不可強行復歸或跨接", c[3], [-110, -8]));

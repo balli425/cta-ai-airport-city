@@ -197,6 +197,8 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .iso .net-t circle{fill:hsl(40 12% 94%);stroke:hsl(150 26% 26%);stroke-width:.5}
 .iso .net.hot .net-e{stroke:hsl(6 58% 44%);stroke-width:2.4}.iso .net.hot .net-g{stroke:hsl(6 40% 44%)}
 .iso .tool{fill:hsl(6 60% 48%);stroke:#fff;stroke-width:1.2}
+.iso .nt-pill rect{fill:#fff;fill-opacity:.94;stroke:#174e75;stroke-width:1.1}
+.iso .nt-pill text{font:700 12px "Noto Sans TC","Microsoft JhengHei",sans-serif;fill:#174e75}
 
 
 @media (max-width:560px){.iso-stage{padding-top:78px}.iso-plate-corner[data-corner="readout"]{white-space:normal;max-width:100%;left:0;text-align:right;line-height:1.35}.iso-plate-corner[data-corner="hint"]{display:none}.iso .nt{font-size:calc(19px / var(--z,1))}}
@@ -1059,6 +1061,11 @@ function makeScene(P, makeWorker) {
     const c = at(p3);
     return `<text class="nt ${cls}" x="${f1(c[0] + off[0])}" y="${f1(c[1] + off[1])}" style="opacity:${a.toFixed(2)}">${text}</text>`;
   }
+  function pillNote(p3, text, a = 1, off = [0, 0], cls = "") {
+    if (a <= 0.02) return "";
+    const c = at(p3), x = c[0] + off[0], y = c[1] + off[1], w = text.length * 12.2 + 14, h = 21;
+    return `<g class="nt-pill ${cls}" style="opacity:${a.toFixed(2)}"><rect x="${f1(x - 7)}" y="${f1(y - 14.5)}" width="${f1(w)}" height="${h}" rx="4"/><text x="${f1(x)}" y="${f1(y)}">${text}</text></g>`;
+  }
   // 細尺寸線（深藍），兩端短橫
   function dim(a3, b3, a = 1) {
     if (a <= 0.02) return "";
@@ -1146,7 +1153,7 @@ function makeScene(P, makeWorker) {
       w.h2x = Math.max(PX[1] + 2, Math.min(PX[2] - 1.5, w.x - 1));
       st.ok = w;
     }
-    st.chk = u >= 36.5 ? [ramp(u, 37.0, 0.4), ramp(u, 37.8, 0.4), ramp(u, 38.6, 0.4)].map((v) => v * (1 - ramp(u, LOOP - 0.6, 0.6))) : [0, 0, 0];
+    st.chk = u >= 36.5 ? [ramp(u, 36.8, 0.35), ramp(u, 37.4, 0.35), ramp(u, 38.0, 0.35)].map((v) => v * (1 - ramp(u, LOOP - 0.6, 0.6))) : [0, 0, 0];
     st.fade = 1 - ramp(u, LOOP - 0.6, 0.6);
     return st;
   }
@@ -1241,7 +1248,7 @@ function makeScene(P, makeWorker) {
     if (st.step === 7) {
       s += mark([PX[1], YP, ZB], true, st.chk[0], [-16, 34], 11) + note([PX[1], YP, ZB], "支柱夾具鎖緊", st.chk[0], [-110, 38]);
       s += mark([0, YG + 2.1, ZB + 9], true, st.chk[1], [-26, -8], 11) + note([0, YG + 2.1, ZB + 9], "母索端部錨固", st.chk[1], [-112, -22]);
-      s += mark([53, 12, ZB - 4.6], true, st.chk[2], [40, 30], 11) + note([53, 12, ZB - 4.6], "網繩繫結・無破損", st.chk[2], [-10, 58]);
+      s += mark([53, 12, ZB - 4.6], true, st.chk[2], [-22, 34], 11) + pillNote([53, 12, ZB - 4.6], "網繩繫結・無破損", st.chk[2], [-136, 56]);
     }
     // 危害標示
     if (st.step === 0) {
