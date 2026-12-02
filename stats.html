@@ -32,10 +32,29 @@ th{background:#fff;color:var(--deep)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .note{font-size:14px;background:var(--soft);border-left:3px solid var(--brand);padding:8px 12px;margin-top:22px}
 a{color:#0077B6;font-weight:700}
+body.locked main{display:none}
+.gate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+body.locked .gate{display:flex}
+.gate form{background:#fff;border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:10px;padding:26px 24px;width:100%;max-width:360px;box-shadow:0 6px 24px rgba(23,78,117,.08)}
+.gate h1{font-size:21px;margin:0 0 6px}
+.gate p{margin:0 0 14px;font-size:15px}
+.gate input{width:100%;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;color:var(--ink)}
+.gate input:focus{outline:none;border-color:var(--brand)}
+.gate button{margin-top:12px;width:100%;font-size:17px;font-weight:700;padding:10px;border:0;border-radius:6px;background:var(--brand);color:#fff;cursor:pointer}
+.gate .err{min-height:22px;margin:8px 0 0;color:#a33a2a;font-weight:700;font-size:14px}
 @media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:23px}.bar em{display:none}.axis span:nth-child(odd){visibility:hidden}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate">
+  <form id="gate-form" autocomplete="off">
+    <h1>使用狀況</h1>
+    <p>請輸入密碼查看網站使用統計。</p>
+    <input id="gate-pw" type="password" aria-label="密碼" placeholder="密碼" autofocus>
+    <button type="submit">確認</button>
+    <p class="err" id="gate-err" role="alert"></p>
+  </form>
+</div>
 <main>
   <header><small>CTArch · AI AIRPORT CITY</small><h1>築匠 AI 空港城｜使用狀況</h1><p id="updated">讀取中…</p></header>
   <section class="cards" aria-label="網站使用人次">
@@ -93,7 +112,40 @@ function renderChart(days) {
   document.getElementById('axis').replaceChildren(axis);
 }
 
-loadCounts(data => {
+const PASS_HASH = '2bef628e073ca5cc06fc765b7466071c65bb50c938d581f17f6db4e71d603232';
+const UNLOCK_KEY = 'airport_stats_unlocked';
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function unlock() {
+  document.body.classList.remove('locked');
+  try { sessionStorage.setItem(UNLOCK_KEY, PASS_HASH); } catch {}
+  showStats();
+}
+
+let unlocked = false;
+try { unlocked = sessionStorage.getItem(UNLOCK_KEY) === PASS_HASH; } catch {}
+if (unlocked) {
+  unlock();
+} else {
+  const form = document.getElementById('gate-form');
+  const input = document.getElementById('gate-pw');
+  const err = document.getElementById('gate-err');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (await sha256(input.value.trim()) === PASS_HASH) {
+      unlock();
+    } else {
+      err.textContent = '密碼不正確，請再試一次。';
+      input.select();
+    }
+  });
+}
+
+function showStats() { loadCounts(data => {
   if (!data) {
     updated.textContent = '暫時無法讀取統計資料';
     return;
@@ -106,7 +158,7 @@ loadCounts(data => {
   renderRows('outs', outs, data.features);
   const lastUpdated = timeFormat.format(new Date(data.asOf));
   updated.textContent = '最近更新 ' + lastUpdated + '（台灣時間）';
-}, { details: true });
+}, { details: true }); }
 </script>
 </body>
 </html>
