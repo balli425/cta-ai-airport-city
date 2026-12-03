@@ -179,7 +179,7 @@ export const works=[
      '11 頁創作紀實簡報'
    ]},
   {id:'cafe',opened:'2026-07-18',cat:'media',thumb:'midnight-cafe',tag:'動畫系列',title:'建築師深夜咖啡館小劇場｜麻吉奶茶',
-   summary:'把建築實務裡的責任、合作與職場處境，改編成紙雕風格的直式短片，由狗「麻吉」與貓「奶茶」演出；已在 YouTube、Facebook、Instagram、TikTok 公開 8 集。',
+   summary:'把建築實務裡的責任、合作與職場處境，改編成紙雕風格的直式短片，由狗「麻吉」與貓「奶茶」演出；空港城目前收錄 9 支影片。',
    period:'2026-07-18 起',
    need:'把建築人的日常與職場課題，轉成大眾看得懂、帶點幽默的短片；角色與畫風要固定，能逐集穩定製作。',
    method:[
@@ -188,8 +188,8 @@ export const works=[
      '每一張畫面、每一段動畫都逐格檢查角色是否一致'
    ],
    result:[
-     '已公開 8 集（MM000～MM007），每集 20 秒到 3 分鐘',
-     '四個平台同步上線，全部附中英字幕'
+     '收錄 9 支（MM000～MM008），每支約 20 秒到 3 分鐘',
+     '空港城收錄 YouTube 版，影片附中英字幕'
    ],
    series:[
      {yt:'M04hgvshJeE',title:'MM000 麻吉奶茶自我介紹'},
@@ -199,7 +199,8 @@ export const works=[
      {yt:'Qq5XFlqALYg',title:'MM004 還沒決定，就先蓋嗎？'},
      {yt:'8x-db3xgLYE',title:'MM005 努力掃就對了'},
      {yt:'yRPDEdgLSfs',title:'MM006 模型很準，答案不一定'},
-     {yt:'aPPyRcDFIdk',title:'MM007 證照不是終點線'}
+     {yt:'aPPyRcDFIdk',title:'MM007 證照不是終點線'},
+     {yt:'tLuDmP9B3xQ',title:'MM008 在錯的地方做對的事'}
    ]},
   {id:'permit',opened:'2026-05-18',cat:'tools',thumb:'permit-fee',tag:'試算工具',title:'建照申請掛件費用計算系統',url:'https://balli425.github.io/hsinchu-building-permit-calculator/',disclaimer:'研究用，非正式掛件使用',
    summary:'依建築師酬金標準表、法定工程造價與協檢作業收費標準，自動計算建照掛件與領照應繳的各項費用，並輸出 PDF 明細。',
