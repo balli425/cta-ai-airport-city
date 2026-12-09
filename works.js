@@ -57,6 +57,20 @@ export const featured={
 
 // 依開案日（opened）由新到舊排列；新增作品插在對應日期的位置。
 export const works=[
+  {id:'miaoli360',opened:'2026-12-08',cat:'3d',thumb:'miaoli-360',video:{src:'./assets/works/video/miaoli-360-tutorial.mp4',label:'播放教學影片・5 分鐘'},tag:'360° 環景・AI 質感',title:'苗栗透天宅｜360° 環景網頁',url:'https://balli425.github.io/cta-miaoli-house-teardown/pano.html',
+   summary:'房子還沒蓋，先走進去看：從門前、客廳、樓梯一路走到四樓，13 個站點，點一下圓圈就往前走；手機、平板、電腦打開網址就能看。',
+   period:'2026-12-08～2026-12-09',
+   need:'在設計階段就能走進房子裡看空間：位置與尺寸和設計模型一致，畫面有材質與光線，手機打開就能看、不用安裝。',
+   method:[
+     '每個站點的位置與視角由設計模型決定，材質與光線由 AI 生成',
+     '每一張畫面都與模型逐張對照，多出、缺少或變形的重新產生',
+     '上線前每一段走動路線都實際走過一遍'
+   ],
+   result:[
+     '13 個站點、8 個空間、25 段走動路線，從門前走到四樓佛堂',
+     '與結構拆解 3D 互動頁互相連結',
+     '5 分鐘教學影片：怎麼用、怎麼做，片尾附 QR Code'
+   ]},
   {id:'anatomy',opened:'2026-11-26',cat:'anatomy',thumb:'anatomy',tag:'互動動畫系列',title:'《建築解剖學》｜看懂建築施工、構造與設備',url:'./assets/works/anatomy/index.html',urlLabel:'開啟動畫總覽',
    summary:'200 部互動動畫，把工地裡看不到的步驟拆開來看：基礎開挖、結構施工、構造原理、外牆防水、電梯消防、空調能源、施工機具到室內裝修與工地安全衛生，十大類依施工順序一步步演示。',
    period:'2026-11-26 起',
