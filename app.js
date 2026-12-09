@@ -1,6 +1,6 @@
 import { scheduleMarkup } from './schedule.js?v=20261123-1129-closed';
-import { featured, works, decks, categories } from './works.js?v=20261209-miaoli360';
-import { loadCounts, recordUse } from './counter.js?v=20261127-on-open';
+import { featured, works, decks, categories } from './works.js?v=20261209-newest';
+import { loadCounts, recordUse } from './counter.js?v=20261209-site';
 const $ = s => document.querySelector(s);
 const modal = $('#modal'), toastEl = $('#toast');
 let data, summaries, pageManifest, world, current = 'foundation', toastTimer;
@@ -43,7 +43,8 @@ function renderSummary() {
 
 const listDd=(label,a)=>a?.length?`<dt>${label}</dt><dd><ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul></dd>`:'';
 const processMarkup=w=>`<details class="work-process"><summary>研究過程</summary><dl>${w.need?`<dt>需求</dt><dd>${w.need}</dd>`:''}${listDd('做法',w.method)}${listDd('成果',w.result)}</dl>${w.period?`<p class="work-period">製作期間：${w.period}</p>`:''}</details>`;
-const allWorks=()=>[featured,...works];
+// 像報紙一樣：依開案日（opened）由新到舊，最新的一件放最上面的大版面。
+const allWorks=()=>[featured,...works].sort((a,b)=>(b.opened||'').localeCompare(a.opened||''));
 // 作品媒體：影片與 YouTube 都只放縮圖，點了才載入。
 function shotMarkup(w){
   const img=`<img src="./assets/works/${w.thumb}.jpg" alt="${w.title}的畫面" width="960" height="600" loading="lazy">`;
@@ -56,14 +57,20 @@ const actionsMarkup=w=>{
   return btns?`<div class="work-actions">${btns}</div>`:'';
 };
 function worksMarkup(){
-  const f=featured,used=categories.filter(c=>allWorks().some(w=>w.cat===c.id));
+  const used=categories.filter(c=>allWorks().some(w=>w.cat===c.id));
   if(worksCat!=='all'&&!used.some(c=>c.id===worksCat))worksCat='all';
   const inCat=w=>worksCat==='all'||w.cat===worksCat;
+  const list=allWorks().filter(inCat),f=list[0],rest=list.slice(1);
   const card=w=>`<article class="work-card" data-card="${w.id}">${shotMarkup(w)}<div class="work-body"><span class="work-tag">${w.tag}</span><h3>${w.title}</h3>${w.disclaimer?`<p class="work-disclaimer">※ ${w.disclaimer}</p>`:''}<p>${w.summary}</p>${seriesMarkup(w)}${processMarkup(w)}${actionsMarkup(w)}</div></article>`;
-  const fd=decks[f.deck];
   const tabs=`<div class="work-tabs" role="tablist" aria-label="研究成果分類"><button role="tab" data-work-cat="all" aria-selected="${worksCat==='all'}">全部 <small>${allWorks().length}</small></button>${used.map(c=>`<button role="tab" data-work-cat="${c.id}" aria-selected="${worksCat===c.id}">${c.label} <small>${allWorks().filter(w=>w.cat===c.id).length}</small></button>`).join('')}</div>`;
-  const feature=inCat(f)?`<article class="work-feature" data-card="${f.id}">${f.video?shotMarkup(f).replace('class="work-shot','class="work-shot work-feature-shot'):`<img src="./assets/works/${f.thumb}.jpg" alt="${f.title}：線上 3D 場景鳥瞰" width="960" height="600">`}<div class="work-feature-body"><span class="work-tag">${f.tag}</span><h3>${f.title}</h3><p>${f.summary}</p><div class="work-stats">${f.stats.map(([b,s])=>`<span><b>${b}</b>${s}</span>`).join('')}</div><div class="schedule-action"><button class="primary" data-deck="${f.deck}">翻閱研究簡報・${fd.pages} 頁 <span>↗</span></button>${(f.moreDecks||[]).map(id=>`<button class="secondary" data-deck="${id}">${decks[id].label||'簡報'}・${decks[id].pages} 頁</button>`).join('')}<a class="secondary" data-work="${f.id}" href="${f.url}" target="_blank" rel="noopener noreferrer">走進 3D 場景 ↗</a></div>${processMarkup(f)}</div></article>`:'';
-  return `<div class="dialog-copy works-lead"><p>這些研究由 AI 代理人實際執行、自我檢查並發佈；建築師負責出題、審閱與驗收。每一件都附上研究過程：需求是什麼、怎麼做、做出什麼。</p></div>${tabs}${feature}<div class="work-grid">${works.filter(inCat).map(card).join('')}</div><p class="source-note">內容與數字以各作品現況為準；部分作品僅展示研究成果畫面。</p>`;
+  const featureActions=w=>{
+    const d=w.deck&&decks[w.deck];
+    const link=cls=>w.url?`<a class="${cls}" data-work="${w.id}" href="${w.url}" target="_blank" rel="noopener noreferrer">${w.urlLabel||'開啟網頁'} ↗</a>`:'';
+    const btns=[d?`<button class="primary" data-deck="${w.deck}">翻閱研究簡報・${d.pages} 頁 <span>↗</span></button>`:'',...(w.moreDecks||[]).map(id=>`<button class="secondary" data-deck="${id}">${decks[id].label||'簡報'}・${decks[id].pages} 頁</button>`),link(d?'secondary':'primary')].join('');
+    return btns?`<div class="schedule-action">${btns}</div>`:'';
+  };
+  const feature=f?`<article class="work-feature" data-card="${f.id}">${f.video?shotMarkup(f).replace('class="work-shot','class="work-shot work-feature-shot'):`<img src="./assets/works/${f.thumb}.jpg" alt="${f.title}的畫面" width="960" height="600">`}<div class="work-feature-body"><span class="work-tag">最新・${f.tag}</span><h3>${f.title}</h3>${f.disclaimer?`<p class="work-disclaimer">※ ${f.disclaimer}</p>`:''}<p>${f.summary}</p>${f.stats?`<div class="work-stats">${f.stats.map(([b,s])=>`<span><b>${b}</b>${s}</span>`).join('')}</div>`:''}${featureActions(f)}${seriesMarkup(f)}${processMarkup(f)}</div></article>`:'';
+  return `<div class="dialog-copy works-lead"><p>這些研究由 AI 代理人實際執行、自我檢查並發佈；建築師負責出題、審閱與驗收。每一件都附上研究過程：需求是什麼、怎麼做、做出什麼。</p></div>${tabs}${feature}<div class="work-grid">${rest.map(card).join('')}</div><p class="source-note">內容與數字以各作品現況為準；部分作品僅展示研究成果畫面。</p>`;
 }
 const deckOf=()=>decks[deckId]||decks.conch;
 function deckMarkup(){

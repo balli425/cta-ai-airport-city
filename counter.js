@@ -46,6 +46,10 @@ export function recordUse(kind) {
 
 export async function loadCounts(render, { details = false, visit = false } = {}) {
   let visitFailed = false;
+  if (visit) {
+    // 作品網頁（site-counter.js）看到 30 分鐘內有這個時間，就不再把同一次瀏覽重複算進總瀏覽。
+    try { localStorage.setItem('cta_site_visit_at', String(Date.now())); } catch {}
+  }
   if (visit) await recordOnce('visit').catch(() => { visitFailed = true; });
 
   const url = new URL(COUNTER_API);

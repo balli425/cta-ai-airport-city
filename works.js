@@ -35,7 +35,7 @@ decks.argon={title:'Argon 測試檢討',pages:10,dir:'./assets/works/argon-deck'
 decks.conchreport={title:'築匠海洋館｜階段性結案報告',label:'階段報告',pages:96,dir:'./assets/works/conchreport-deck',portrait:true};
 
 export const featured={
-  id:'conch',cat:'3d',deck:'conch',moreDecks:['conchreport'],thumb:'conch-museum',video:{src:'./assets/works/video/conch-making.mp4',label:'播放製作流程影片・5 分半'},tag:'3D 場景・研究簡報',
+  id:'conch',opened:'2026-11-16',cat:'3d',urlLabel:'走進 3D 場景',deck:'conch',moreDecks:['conchreport'],thumb:'conch-museum',video:{src:'./assets/works/video/conch-making.mp4',label:'播放製作流程影片・5 分半'},tag:'3D 場景・研究簡報',
   title:'築匠海洋館｜從 AI 生成圖到走得進去的 3D 場景',
   url:'https://balli425.github.io/cta-conch-museum-3d/',
   summary:'只有九張 AI 生成的概念圖、沒有任何尺寸，一天之內判讀出尺度、造型、材質與光線，建成可以飛行、步行、上下樓的線上 3D 場景，並與原圖同角度對照。',
@@ -57,7 +57,8 @@ export const featured={
 
 // 依開案日（opened）由新到舊排列；新增作品插在對應日期的位置。
 export const works=[
-  {id:'miaoli360',opened:'2026-12-08',cat:'3d',thumb:'miaoli-360',video:{src:'./assets/works/video/miaoli-360-tutorial.mp4',label:'播放教學影片・5 分鐘'},tag:'360° 環景・AI 質感',title:'苗栗透天宅｜360° 環景網頁',url:'https://balli425.github.io/cta-miaoli-house-teardown/pano.html',
+  {id:'miaoli360',opened:'2026-12-08',cat:'3d',thumb:'miaoli-360',video:{src:'./assets/works/video/miaoli-360-tutorial.mp4',label:'播放教學影片・5 分鐘'},tag:'360° 環景・AI 質感',title:'苗栗透天宅｜360° 環景網頁',
+   stats:[['13 個','站點'],['8 個','空間'],['25 段','走動路線'],['5 分鐘','教學影片']],url:'https://balli425.github.io/cta-miaoli-house-teardown/pano.html',urlLabel:'走進 360° 環景',
    summary:'房子還沒蓋，先走進去看：從門前、客廳、樓梯一路走到四樓，13 個站點，點一下圓圈就往前走；手機、平板、電腦打開網址就能看。',
    period:'2026-12-08～2026-12-09',
    need:'在設計階段就能走進房子裡看空間：位置與尺寸和設計模型一致，畫面有材質與光線，手機打開就能看、不用安裝。',
