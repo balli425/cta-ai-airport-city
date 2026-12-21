@@ -1,5 +1,5 @@
 import { scheduleMarkup } from './schedule.js?v=20261123-1129-closed';
-import { featured, works, decks, categories } from './works.js?v=20261209-newest';
+import { featured, works, decks, categories } from './works.js?v=20261221-f1game';
 import { loadCounts, recordUse } from './counter.js?v=20261209-site';
 const $ = s => document.querySelector(s);
 const modal = $('#modal'), toastEl = $('#toast');
